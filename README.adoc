@@ -1,8 +1,7 @@
-= Informe Trabajo Practico
+== Informe Trabajo Practico
+
+== Archivo de entrada
+El archivo 'datos_json.xlsx' se encuentra en la carpeta 'recursos/' y contiene los mismos datos que los archivos '.json', organizados de manera visual para facilitar el análisis y la validación.
 
 == _Integrantes_
-
-Chauvet Juan <>; Diaz_Ortiz Marcos <>; Invernizzi Luca <ldinvernizz@gmail.com>; Orlandau Agustin <>
-
-
-// No me queda muy claro como es que funciona esto 
+Chauvet Juan <chauvet-juan@hotmail.com>; Diaz_Ortiz Marcos <>; Invernizzi Luca <ldinvernizz@gmail.com>; Orlandau Agustin <>
