@@ -1,6 +1,8 @@
-=Informe Trabajo Practico
+= Informe Trabajo Practico
 
-==_Integrantes_
+== _Integrantes_
 
 Chauvet Juan <>; Diaz_Ortiz Marcos <>; Invernizzi Luca <ldinvernizz@gmail.com>; Orlandau Agustin <>
 
+
+// No me queda muy claro como es que funciona esto 
