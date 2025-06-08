@@ -29,9 +29,26 @@ CREATE TABLE pelicula(
 	formato char(10) --2D, 3D, 4D
 );
 
+DROP TABLE IF EXISTS funcion;
+CREATE TABLE funcion(
+	id_funcion int,
+	id_sala int,
+	fecha_inicio date,
+	hora_inicio time,
+	fecha_fin date, --considerar duración de la película
+	hora_fin time, --considerar duración de la película
+	id_pelicula int,
+	butacas_disponibles int
+);
 
-
-
+DROP TABLE IF EXISTS butaca_por_funcion;
+CREATE TABLE butaca_por_funcion(
+	id_funcion int,
+	nro_fila int, --entre 1 y sala_de_cine.nro_filas
+	nro_butaca int, --entre 1 y sala_de_cine.nro_butacas_por_fila
+	id_cliente int,
+	estado char(15) --`reservada', `comprada', `anulada'
+);
 
 
 
