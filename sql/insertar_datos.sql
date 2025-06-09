@@ -9,3 +9,15 @@ insert into cliente values (7,'Bill','Joy', 34115045, '1954-02-04', '15-4215-865
 insert into cliente values (8,'Marshall Kirk','McKusick', 9806005, '1995-12-27', '15-5197-4379', 'marshall_kirk@mckusick.org');
 insert into cliente values (9,'Theo','de Raadt', 5149719, '1950-02-07', '15-6470-9444', 'theo@deraadt.org');
 insert into cliente values (10,'Cristina','Kirchner', 6250245, '1990-08-17', '15-5291-0113', 'cfk@fpv.gov.ar');
+
+insert into cliente values (11,'Diego','Maradona', 19158655, '1985-02-27', '15-3361-4854', 'diego@dios.com.ar');
+insert into cliente values (12,'Martín','Palermo', 5974379, '1918-06-09', '15-9877-3169', 'martin@palermo.com.ar');
+insert into cliente values (13,'Guillermo','Barros Schelotto', 3910113, '1982-05-03', '15-5020-5695', 'guille@melli.com.ar');
+insert into cliente values (14,'Susú','Pecoraro', 7547862, '1935-04-03', '15-6695-9505', 'susu@pecoraro.com.ar');
+insert into cliente values (15,'Norma','Aleandro', 26614854, '1992-03-18', '15-9155-4115', 'norma@aleandro.com.ar');
+
+insert into cliente values (16,'Soledad','Silveyra', 7773169, '1957-07-28', '15-9184-4522', 'sole@silveyra.com.ar');
+insert into cliente values (17,'Libertad','Lamarque', 32205695, '1971-03-07', '15-6363-9690', 'libertad@lamarque.com.ar');
+insert into cliente values (18,'Ana María','Picchio', 19020903, '1946-08-06', '15-4819-2117', 'ana.maria@picchio.com.ar');
+insert into cliente values (19,'Niní','Marshall', 10535508, '1951-09-07', '15-9799-6045', 'nini@marshall.com');
+insert into cliente values (20,'Claudia','Lapacó', 30934609, '1961-08-03', '15-2005-4879', 'claudia@lapaco.com.ar');
