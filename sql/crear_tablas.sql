@@ -1,14 +1,15 @@
-DROP TABLE IF EXISTS butaca_por_funcion; -- Se elimina primero para evitar error en tiempo de ejecución
-DROP TABLE IF EXISTS cliente;
+-- FIXME
+-- DROP TABLE IF EXISTS butaca_por_funcion; -- Se elimina primero para evitar error en tiempo de ejecución
+-- DROP TABLE IF EXISTS cliente;
 DROP TABLE IF EXISTS sala_cine;
 DROP TABLE IF EXISTS pelicula;
 DROP TABLE IF EXISTS funcion;
 DROP TABLE IF EXISTS error;
 DROP TABLE IF EXISTS envio_email;
 DROP TABLE IF EXISTS datos_de_prueba;
+-- volar
 
-
-CREATE TABLE cliente(
+CReatE TABLE cliente(
 	id_cliente int,
 	nombre text,
 	apellido text,
