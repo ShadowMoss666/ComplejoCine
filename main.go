@@ -47,7 +47,7 @@ func main(){
 				fmt.Println("Creando stored procedures y triggers...")
 				// ej: db.ejecutarsql(sql/stored_procedures.sql)
 			case "7":
-				fmt.Println("Iniciando pruebas...)
+				fmt.Println("Iniciando pruebas...")
 				// ej: db.iniciarpruebas()
 			case "8":
 				fmt.Println("Cargando datos en BoltDB...")
