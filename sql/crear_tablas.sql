@@ -1,4 +1,9 @@
+DROP TABLE IF EXISTS butaca_por_funcion; -- Se elimina primero para evitar error en tiempo de ejecución
 DROP TABLE IF EXISTS cliente;
+DROP TABLE IF EXISTS sala_cine;
+DROP TABLE IF EXISTS pelicula;
+DROP TABLE IF EXISTS funcion;
+
 CREATE TABLE cliente(
 	id_cliente int,
 	nombre text,
@@ -9,7 +14,6 @@ CREATE TABLE cliente(
 	email text --valido con @ y tal
 );
 
-DROP TABLE IF EXISTS sala_cine;
 CREATE TABLE sala_cine(
 	id_sala int,
 	nombre text,
@@ -19,7 +23,6 @@ CREATE TABLE sala_cine(
 	capacidad_total int --filas * butacas por fila 
 );
 
-DROP TABLE IF EXISTS pelicula;
 CREATE TABLE pelicula(
 	id_pelicula int,
 	titulo text,
@@ -29,7 +32,6 @@ CREATE TABLE pelicula(
 	formato char(10) --2D, 3D, 4D
 );
 
-DROP TABLE IF EXISTS funcion;
 CREATE TABLE funcion(
 	id_funcion int,
 	id_sala int,
@@ -41,7 +43,6 @@ CREATE TABLE funcion(
 	butacas_disponibles int
 );
 
-DROP TABLE IF EXISTS butaca_por_funcion;
 CREATE TABLE butaca_por_funcion(
 	id_funcion int,
 	nro_fila int, --entre 1 y sala_de_cine.nro_filas
@@ -50,14 +51,4 @@ CREATE TABLE butaca_por_funcion(
 	estado char(15) --`reservada', `comprada', `anulada'
 );
 
-
-
-
-
-
-
-
-
-
-
-
+-- agregar tablas error, envio_email, datos_de_prueba (con sus respectivos Drop Table if exists arriba)
