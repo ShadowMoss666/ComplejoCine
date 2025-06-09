@@ -3,6 +3,10 @@ DROP TABLE IF EXISTS cliente;
 DROP TABLE IF EXISTS sala_cine;
 DROP TABLE IF EXISTS pelicula;
 DROP TABLE IF EXISTS funcion;
+DROP TABLE IF EXISTS error;
+DROP TABLE IF EXISTS envio_email;
+DROP TABLE IF EXISTS datos_de_prueba;
+
 
 CREATE TABLE cliente(
 	id_cliente int,
@@ -52,3 +56,42 @@ CREATE TABLE butaca_por_funcion(
 );
 
 -- agregar tablas error, envio_email, datos_de_prueba (con sus respectivos Drop Table if exists arriba)
+
+
+CREATE TABLE error(
+	id_error: int,
+	operacion: char(20),
+	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
+	id_sala: int,
+	f_inicio_funcion: timestamp, --fecha y hora de inicio de la función
+	id_pelicula: int,
+	id_funcion: int,
+	nro_fila: int,
+	nro_butaca: int,
+	id_cliente: int,
+	f_error: timestamp,
+	motivo: varchar(80)	
+);
+
+CREATE TABLE envio_email(
+	id_email: int,
+	f_generacion: timestamp,
+	email_cliente: text,
+	asunto: text,
+	cuerpo: text,
+	f_envio: timestamp,
+	estado: char(10) --`pendiente', `enviado'
+);
+
+CREATE TABLE datos_de_prueba(
+	id_orden: int, --en qué orden se ejecutarán las transacciones
+	operacion:char(20),
+	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
+	id_sala: int,
+	f_inicio_funcion: timestamp, --fecha y hora de inicio de la función
+	id_pelicula: int,
+	id_funcion: int,
+	nro_fila: int,
+	nro_butaca: int,
+	id_cliente: int
+);
