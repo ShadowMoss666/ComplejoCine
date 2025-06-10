@@ -4,7 +4,7 @@ create or replace function generar_email(
 	p_nro_fila int,
 	p_nro_butaca int,
 	p_operacion text -- 'reserva' o 'compra'
-	)
+	) returns void as $$
 
 declare 
 	v_email text;
@@ -36,7 +36,7 @@ begin
 	and b.nro_butaca = p_nro_butaca;
 
 -- CONSTRUIMOS EL ASUNTO DEL EMAIL
-	if operacion = 'reserva' then
+	if p_operacion = 'reserva' then
 		v_asunto := 'Jardines de Noviembre - reserva de butaca';
 	else
 		v_asunto := 'Jarcines de Noviembre - compra de butaca';
