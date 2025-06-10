@@ -7,7 +7,17 @@ import(
 	"database/sql"
 	_ "github.com/lib/pq"
 	"log"
+	
 )
+
+func conectarBD(){
+	db,err := sql.Open("postgres", "user=lucifer host=localhost dbname=postgres sslmode=disable")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+
+}
 
 func main(){
 
@@ -32,13 +42,7 @@ func main(){
 		switch opcion {
 			case "1":
 				fmt.Println(" Creando base de datos...")
-				
-				db,err := sql.Open("postgres", "user=lucifer host=localhost dbname=postgres sslmode=disable")
-				if err != nil {
-					log.Fatal(err)
-				}
-				defer db.Close()
-				
+				conectarBD()
 				// ej: db.crearbasededatos()
 			case "2":
 				fmt.Println(" Creando tablas...")
