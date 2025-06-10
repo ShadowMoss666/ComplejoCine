@@ -2,6 +2,11 @@ package main
 
 import(
 	"fmt"
+	
+	//para sql
+	"database/sql"
+	_ "github.com/lib/pq"
+	"log"
 )
 
 func main(){
@@ -27,6 +32,13 @@ func main(){
 		switch opcion {
 			case "1":
 				fmt.Println(" Creando base de datos...")
+				
+				db,err := sql.Open("postgres", "user=lucifer host=localhost dbname=postgres sslmode=disable")
+				if err != nil {
+					log.Fatal(err)
+				}
+				defer db.Close()
+				
 				// ej: db.crearbasededatos()
 			case "2":
 				fmt.Println(" Creando tablas...")
