@@ -1,0 +1,57 @@
+package main
+
+import(
+	"fmt"
+)
+
+func main(){
+
+	for{
+		fmt.Println("\n## Menu ##")
+		fmt.Println("1 Crear base de datos")
+		fmt.Println("2 Crear tablas")
+		fmt.Println("3 Agregar Pks y Fks")
+		fmt.Println("4 Eliminar Pks y Fks")
+		fmt.Println("5 Cargar datos desde JSON")
+		fmt.Println("6 Crer stored procedures y trigger")
+		fmt.Println("7 Iniciar pruebas con datos_de_prueba.json")
+		fmt.Println("8 Cargar datos en BoltDB")
+		fmt.Println("0 Salir")
+		fmt.Print("Opcion> ")
+
+		// Se lee la tecla precionada y se agrega en "opcion" 
+		opcion:= ""
+		fmt.Scanf("%s",&opcion)
+		fmt.Printf("%s", opcion)
+		
+		switch opcion {
+			case "1":
+				fmt.Println(" Creando base de datos...")
+				// ej: db.crearbasededatos()
+			case "2":
+				fmt.Println(" Creando tablas...")
+				// ej: db.ejecutarsql(sql/crear_tablas.sql)
+			case "3":
+				fmt.Println(" Agregando Pks y Fks...")
+				// ej: db.ejecutarsql(sql/agregar_pks_fks.sql)
+			case "4":
+				fmt.Println(" Eliminando Pks y Fks...")
+				// ej: db.ejecutarsql(sql/borrar_pks_fks.sql)
+			case "5":
+				fmt.Println(" Cargando datos desde JSON...")
+				// ej: db.cargardatosdesdejson()
+			case "6":
+				fmt.Println(" Creando stored procedures y triggers...")
+				// ej: db.ejecutarsql(sql/stored_procedures.sql)
+			case "7":
+				fmt.Println(" Iniciando pruebas...")
+				// ej: db.iniciarpruebas()
+			case "8":
+				fmt.Println(" Cargando datos en BoltDB...")
+				// ej: db.cargarboltdb()
+			case "0":
+				fmt.Println(" Saliendo...")
+				return
+		}
+	}
+}
