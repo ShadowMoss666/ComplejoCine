@@ -13,7 +13,7 @@ import(
 	
 )
 
-//aun no funciona
+//aun no funciona!!
 func conectarBD(){
 	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 	if err != nil {
@@ -22,15 +22,34 @@ func conectarBD(){
 	defer db.Close()
 }
 
+func leerArchivo(rutaArchivo string) string{
+	//leo el archivo
+	data, err := os.ReadFile(rutaArchivo)
+		if err != nil {
+			log.Fatal(err)
+		}
+	
+	//casteo el archivo a string
+	instruccionesEnString := string(data)
+	return instruccionesEnString
+}
+
 //creo variable global db, según la documentación es de ese tipo 
 var db *sql.DB
 
 func main(){
+	//conectar BD
 	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer db.Close()
+
+	//borrar BD al ejecutar el programa
+	_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	for{
 		fmt.Println("\n## Menu ##")
@@ -53,23 +72,8 @@ func main(){
 		switch opcion {
 			case "1":
 				fmt.Println(" Creando base de datos...")
-				
-				//obligatorio usar DROP en exec, no en instrucciones
-				_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-				//leo el archivo
-				//tambien se puede refactorizar
-				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql")
-				if err != nil {
-					log.Fatal(err)
-				}
-				//casteo el archivo a string
-				instrucciones := string(data)
-				
-				_, err = db.Exec(instrucciones)
+
+				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -77,15 +81,7 @@ func main(){
 			case "2":
 				fmt.Println(" Creando tablas...")
 				
-				//tambien se puede refactorizar
-				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_tablas.sql")
-				if err != nil {
-					log.Fatal(err)
-				}
-				//casteo el archivo a string
-				instrucciones := string(data)
-				
-				_, err = db.Exec(instrucciones)
+				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_tablas.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
