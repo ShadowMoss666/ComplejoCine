@@ -88,13 +88,35 @@ func main(){
 				
 			case "3":
 				fmt.Println(" Agregando Pks y Fks...")
-				// ej: db.ejecutarsql(sql/agregar_pks_fks.sql)
+				
+				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/agregar_pks_fks.sql"))
+				if err != nil {
+					log.Fatal(err)
+				}
+				
 			case "4":
 				fmt.Println(" Eliminando Pks y Fks...")
-				// ej: db.ejecutarsql(sql/borrar_pks_fks.sql)
+				
+				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/borrar_pks_fks.sql"))
+				if err != nil {
+					log.Fatal(err)
+				}
+				
 			case "5":
 				fmt.Println(" Cargando datos desde JSON...")
-				// ej: db.cargardatosdesdejson()
+				
+				//solo carga datos de la tabla cliente y es hardcodeado!!
+				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/insertar_datos.sql"))
+				if err != nil {
+					log.Fatal(err)
+				}
+				
+				//de prueba, para ver si la tabla carga correctamente
+				_, err = db.Exec("select * from cliente")
+				if err != nil {
+					log.Fatal(err)
+				}
+				
 			case "6":
 				fmt.Println(" Creando stored procedures y triggers...")
 				// ej: db.ejecutarsql(sql/stored_procedures.sql)
