@@ -8,6 +8,9 @@ import(
 	_ "github.com/lib/pq"
 	"log"
 	
+	//para leer archivos
+	"os"
+	
 )
 
 func conectarBD(){
@@ -43,6 +46,33 @@ func main(){
 			case "1":
 				fmt.Println(" Creando base de datos...")
 				conectarBD()
+				
+				//hay que refactorizar
+				db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
+				if err != nil {
+				log.Fatal(err)
+				}
+				defer db.Close()
+				
+				//leo el archivo
+				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql")
+				if err != nil {
+					log.Fatal(err)
+				}
+				
+				//casteo el archivo a string
+				instrucciones := string(data)
+				
+				_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
+				if err != nil {
+					log.Fatal(err)
+				}
+				
+				_, err = db.Exec(instrucciones)
+				if err != nil {
+					log.Fatal(err)
+				}
+				
 				// ej: db.crearbasededatos()
 			case "2":
 				fmt.Println(" Creando tablas...")
