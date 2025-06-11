@@ -3,7 +3,7 @@ create or replace function generar_email(
 	p_id_cliente int,
 	p_nro_fila int,
 	p_nro_butaca int,
-	p_operacion text -- 'reserva' o 'compra'
+	p_operacion text -- 'reserva' - 'compra' - 'anulacion'
 	) returns void as $$
 
 declare 
@@ -38,9 +38,13 @@ begin
 -- CONSTRUIMOS EL ASUNTO DEL EMAIL
 	if p_operacion = 'reserva' then
 		v_asunto := 'Jardines de Noviembre - reserva de butaca';
-	else
+	elseif p_operacion = 'compra' then
 		v_asunto := 'Jarcines de Noviembre - compra de butaca';
-	-- Se podria agregar el 'opcional' aqui. modifcando
+	elseif p_operacion = 'anulacion' then
+		v_asunto := 'Jarcines de Noviembre - anulaciòn de reserva';
+	else
+		raise noteice 'operacion no valida!';
+		return;
 	end if;
 
 -- CONSTRUIMOS EL CUERPO DEL EMAIL
