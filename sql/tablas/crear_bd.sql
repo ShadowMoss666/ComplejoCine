@@ -1,2 +1,4 @@
+drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1;
 create database chauvet_diazortiz_invernizzi_orlandau_db1;
+\c chauvet_diazortiz_invernizzi_orlandau_db1;
 

@@ -44,9 +44,9 @@ create table if not exists butaca_por_funcion(
 	id_cliente int,
 	estado char(15) --`reservada', `comprada', `anulada'
 );
-
+drop table if exists error; --la borro para crearla de 0 y que no haya problemas
 create table if not exists error(
-	id_error int,
+	id_error serial, --serial me permite que los valores se agreguen secuencialmente, empezando desde 1, pero sigue siendo un int
 	operacion char(20),
 	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
 	id_sala int,
