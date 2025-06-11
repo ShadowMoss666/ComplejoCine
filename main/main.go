@@ -35,7 +35,8 @@ func leerArchivo(rutaArchivo string) string{
 }
 
 //creo variable global db, según la documentación es de ese tipo 
-var db *sql.DB
+// Por qué usar una variable global? fijense si pueden sacarla, en general no es buena práctica usar variables globales
+// var db *sql.DB
 
 func main(){
 	//conectar BD
@@ -73,7 +74,9 @@ func main(){
 			case "1":
 				fmt.Println(" Creando base de datos...")
 
-				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql"))
+				// les convien usar variables relativas, para que no tengan que cambiar la ruta del archivo al clonar el repositorio
+				// por ejemplo: leerArchivo("sql/tablas/crear_bd.sql")
+				//_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
