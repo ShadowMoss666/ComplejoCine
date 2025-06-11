@@ -1,4 +1,4 @@
-create table cliente(
+create table if not exists cliente(
 	id_cliente int,
 	nombre text,
 	apellido text,
@@ -8,7 +8,7 @@ create table cliente(
 	email text --valido con @ y tal
 );
 
-create table sala_cine(
+create table if not exists sala_cine(
 	id_sala int,
 	nombre text,
 	formato char(10), --2D, 3D, 4D
@@ -17,7 +17,7 @@ create table sala_cine(
 	capacidad_total int --filas * butacas por fila 
 );
 
-create table pelicula(
+create table if not exists pelicula(
 	id_pelicula int,
 	titulo text,
 	duracion interval,
@@ -26,7 +26,7 @@ create table pelicula(
 	formato char(10) --2D, 3D, 4D
 );
 
-create table funcion(
+create table if not exists funcion(
 	id_funcion int,
 	id_sala int,
 	fecha_inicio date,
@@ -37,7 +37,7 @@ create table funcion(
 	butacas_disponibles int
 );
 
-create table butaca_por_funcion(
+create table if not exists butaca_por_funcion(
 	id_funcion int,
 	nro_fila int, --entre 1 y sala_de_cine.nro_filas
 	nro_butaca int, --entre 1 y sala_de_cine.nro_butacas_por_fila
@@ -45,7 +45,7 @@ create table butaca_por_funcion(
 	estado char(15) --`reservada', `comprada', `anulada'
 );
 
-create table error(
+create table if not exists error(
 	id_error int,
 	operacion char(20),
 	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
@@ -60,7 +60,7 @@ create table error(
 	motivo varchar(80)	
 );
 
-create table envio_email(
+create table if not exists envio_email(
 	id_email int,
 	f_generacion timestamp,
 	email_cliente text,
@@ -70,7 +70,7 @@ create table envio_email(
 	estado char(10) --`pendiente', `enviado'
 );
 
-create table datos_de_prueba(
+create table if not exists datos_de_prueba(
 	id_orden int, --en qué orden se ejecutarán las transacciones
 	operacion char(20),
 	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
