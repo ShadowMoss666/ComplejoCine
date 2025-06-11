@@ -45,38 +45,58 @@ func main(){
 		switch opcion {
 			case "1":
 				fmt.Println(" Creando base de datos...")
-				conectarBD()
+				//conectarBD()
 				
-				//hay que refactorizar
+				//hay que refactorizar en conectarBD()
 				db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 				if err != nil {
 				log.Fatal(err)
 				}
 				defer db.Close()
 				
-				//leo el archivo
-				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql")
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-				//casteo el archivo a string
-				instrucciones := string(data)
-				
+				//obligatorio usar DROP en exec, no es instrucciones
 				_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
 				if err != nil {
 					log.Fatal(err)
 				}
+				
+				//leo el archivo
+				//tambien se puede refactorizar
+				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql")
+				if err != nil {
+					log.Fatal(err)
+				}
+				//casteo el archivo a string
+				instrucciones := string(data)
+				
+				_, err = db.Exec(instrucciones)
+				if err != nil {
+					log.Fatal(err)
+				}
+			
+			case "2":
+				fmt.Println(" Creando tablas...")
+				
+				//hay que refactorizar en conectarBD()
+				db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
+				if err != nil {
+				log.Fatal(err)
+				}
+				defer db.Close()
+				
+				//tambien se puede refactorizar
+				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_tablas.sql")
+				if err != nil {
+					log.Fatal(err)
+				}
+				//casteo el archivo a string
+				instrucciones := string(data)
 				
 				_, err = db.Exec(instrucciones)
 				if err != nil {
 					log.Fatal(err)
 				}
 				
-				// ej: db.crearbasededatos()
-			case "2":
-				fmt.Println(" Creando tablas...")
-				// ej: db.ejecutarsql(sql/crear_tablas.sql)
 			case "3":
 				fmt.Println(" Agregando Pks y Fks...")
 				// ej: db.ejecutarsql(sql/agregar_pks_fks.sql)
