@@ -13,16 +13,24 @@ import(
 	
 )
 
+//aun no funciona
 func conectarBD(){
-	db,err := sql.Open("postgres", "user=lucifer host=localhost dbname=postgres sslmode=disable")
+	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer db.Close()
-
 }
 
+//creo variable global db, según la documentación es de ese tipo 
+var db *sql.DB
+
 func main(){
+	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
 
 	for{
 		fmt.Println("\n## Menu ##")
@@ -37,7 +45,7 @@ func main(){
 		fmt.Println("0 Salir")
 		fmt.Print("Opcion> ")
 
-		// Se lee la tecla precionada y se agrega en "opcion" 
+		// Se lee la tecla presionada y se agrega en "opcion" 
 		opcion:= ""
 		fmt.Scanf("%s",&opcion)
 		fmt.Printf("%s", opcion)
@@ -45,16 +53,8 @@ func main(){
 		switch opcion {
 			case "1":
 				fmt.Println(" Creando base de datos...")
-				//conectarBD()
 				
-				//hay que refactorizar en conectarBD()
-				db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
-				if err != nil {
-				log.Fatal(err)
-				}
-				defer db.Close()
-				
-				//obligatorio usar DROP en exec, no es instrucciones
+				//obligatorio usar DROP en exec, no en instrucciones
 				_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
 				if err != nil {
 					log.Fatal(err)
@@ -76,13 +76,6 @@ func main(){
 			
 			case "2":
 				fmt.Println(" Creando tablas...")
-				
-				//hay que refactorizar en conectarBD()
-				db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
-				if err != nil {
-				log.Fatal(err)
-				}
-				defer db.Close()
 				
 				//tambien se puede refactorizar
 				data, err := os.ReadFile("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_tablas.sql")
