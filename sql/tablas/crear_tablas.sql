@@ -1,4 +1,14 @@
-create table if not exists cliente(
+drop table if exists cliente;
+drop table if exists sala_cine;
+drop table if exists pelicula;
+
+drop table if exists butaca_por_funcion;
+drop table if exists error;
+drop table if exists envio_email;
+drop table if exists datos_de_prueba;
+drop table if exists funcion;
+
+create table cliente(
 	id_cliente int,
 	nombre text,
 	apellido text,
@@ -8,7 +18,7 @@ create table if not exists cliente(
 	email text --valido con @ y tal
 );
 
-create table if not exists sala_cine(
+create table sala_cine(
 	id_sala int,
 	nombre text,
 	formato char(10), --2D, 3D, 4D
@@ -17,7 +27,7 @@ create table if not exists sala_cine(
 	capacidad_total int --filas * butacas por fila 
 );
 
-create table if not exists pelicula(
+create table pelicula(
 	id_pelicula int,
 	titulo text,
 	duracion interval,
@@ -26,7 +36,7 @@ create table if not exists pelicula(
 	formato char(10) --2D, 3D, 4D
 );
 
-create table if not exists funcion(
+create table funcion(
 	id_funcion int,
 	id_sala int,
 	fecha_inicio date,
@@ -37,15 +47,15 @@ create table if not exists funcion(
 	butacas_disponibles int
 );
 
-create table if not exists butaca_por_funcion(
+create table butaca_por_funcion(
 	id_funcion int,
 	nro_fila int, --entre 1 y sala_de_cine.nro_filas
 	nro_butaca int, --entre 1 y sala_de_cine.nro_butacas_por_fila
 	id_cliente int,
 	estado char(15) --`reservada', `comprada', `anulada'
 );
-drop table if exists error; --la borro para crearla de 0 y que no haya problemas
-create table if not exists error(
+
+create table error(
 	id_error serial, --serial me permite que los valores se agreguen secuencialmente, empezando desde 1, pero sigue siendo un int
 	operacion char(20),
 	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
@@ -60,7 +70,7 @@ create table if not exists error(
 	motivo varchar(80)	
 );
 
-create table if not exists envio_email(
+create table envio_email(
 	id_email int,
 	f_generacion timestamp,
 	email_cliente text,
@@ -70,7 +80,7 @@ create table if not exists envio_email(
 	estado char(10) --`pendiente', `enviado'
 );
 
-create table if not exists datos_de_prueba(
+create table datos_de_prueba(
 	id_orden int, --en qué orden se ejecutarán las transacciones
 	operacion char(20),
 	--`nueva funcion', `reserva butaca', `compra butaca', `anulacion reserva'
