@@ -1,2 +1,0 @@
--- codigo de stored procedure 
-
