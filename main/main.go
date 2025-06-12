@@ -13,15 +13,6 @@ import(
 	
 )
 
-//aun no funciona!!
-func conectarBD(){
-	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer db.Close()
-}
-
 func leerArchivo(rutaArchivo string) string{
 	//leo el archivo
 	data, err := os.ReadFile(rutaArchivo)
@@ -34,11 +25,8 @@ func leerArchivo(rutaArchivo string) string{
 	return instruccionesEnString
 }
 
-//creo variable global db, según la documentación es de ese tipo 
-// Por qué usar una variable global? fijense si pueden sacarla, en general no es buena práctica usar variables globales
-// var db *sql.DB
-
 func main(){
+	
 	//conectar BD
 	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 	if err != nil {
