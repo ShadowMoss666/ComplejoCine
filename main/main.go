@@ -74,9 +74,7 @@ func main(){
 			case "1":
 				fmt.Println(" Creando base de datos...")
 
-				// les convien usar variables relativas, para que no tengan que cambiar la ruta del archivo al clonar el repositorio
-				// por ejemplo: leerArchivo("sql/tablas/crear_bd.sql")
-				//_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_bd.sql"))
+				_, err = db.Exec(leerArchivo("../sql/tablas/crear_bd.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -84,7 +82,7 @@ func main(){
 			case "2":
 				fmt.Println(" Creando tablas...")
 				
-				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/crear_tablas.sql"))
+				_, err = db.Exec(leerArchivo("../sql/tablas/crear_tablas.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -92,7 +90,7 @@ func main(){
 			case "3":
 				fmt.Println(" Agregando Pks y Fks...")
 				
-				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/agregar_pks_fks.sql"))
+				_, err = db.Exec(leerArchivo("../sql/tablas/agregar_pks_fks.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -100,7 +98,7 @@ func main(){
 			case "4":
 				fmt.Println(" Eliminando Pks y Fks...")
 				
-				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/borrar_pks_fks.sql"))
+				_, err = db.Exec(leerArchivo("../sql/tablas/borrar_pks_fks.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -109,12 +107,12 @@ func main(){
 				fmt.Println(" Cargando datos desde JSON...")
 				
 				//solo carga datos de la tabla cliente y es hardcodeado!!
-				_, err = db.Exec(leerArchivo("/home/lilo/trabajo-practico-bases-de-datos-i/sql/tablas/insertar_datos.sql"))
+				_, err = db.Exec(leerArchivo("../sql/tablas/insertar_datos.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
 				
-				//de prueba, para ver si la tabla carga correctamente
+				//de prueba, para ver si la tabla carga correctamente (no anda aún)
 				_, err = db.Exec("select * from cliente")
 				if err != nil {
 					log.Fatal(err)
