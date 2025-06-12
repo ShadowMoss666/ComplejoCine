@@ -62,7 +62,7 @@ func main(){
 			case "1":
 				fmt.Println(" Creando base de datos...")
 
-				_, err = db.Exec(leerArchivo("../sql/tablas/crear_bd.sql"))
+				_, err = db.Exec(leerArchivo("../sql/crear_bd.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -70,7 +70,7 @@ func main(){
 			case "2":
 				fmt.Println(" Creando tablas...")
 				
-				_, err = db.Exec(leerArchivo("../sql/tablas/crear_tablas.sql"))
+				_, err = db.Exec(leerArchivo("../sql/crear_tablas.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -78,7 +78,7 @@ func main(){
 			case "3":
 				fmt.Println(" Agregando Pks y Fks...")
 				
-				_, err = db.Exec(leerArchivo("../sql/tablas/agregar_pks_fks.sql"))
+				_, err = db.Exec(leerArchivo("../sql/agregar_pks_fks.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -86,7 +86,7 @@ func main(){
 			case "4":
 				fmt.Println(" Eliminando Pks y Fks...")
 				
-				_, err = db.Exec(leerArchivo("../sql/tablas/borrar_pks_fks.sql"))
+				_, err = db.Exec(leerArchivo("../sql/borrar_pks_fks.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -95,7 +95,7 @@ func main(){
 				fmt.Println(" Cargando datos desde JSON...")
 				
 				//solo carga datos de la tabla cliente y es hardcodeado!!
-				_, err = db.Exec(leerArchivo("../sql/tablas/insertar_datos.sql"))
+				_, err = db.Exec(leerArchivo("../sql/insertar_datos.sql"))
 				if err != nil {
 					log.Fatal(err)
 				}
