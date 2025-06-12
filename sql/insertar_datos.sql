@@ -33,3 +33,20 @@ insert into sala_cine values(7, 'Akira Kurosawa', '3D', 15, 12);
 insert into sala_cine values(8, 'Eliseo Subiela', '3D', 15, 12);
 insert into sala_cine values(9, 'Stanley Kubrick', '3D', 20, 15);
 insert into sala_cine values(10, 'Steven Spielberg', '4D', 15, 12);
+
+--inserts de peliculas
+insert into pelicula values(1, 'Memento','01:55','Christopher Nolan','Estados Unidos','2D');
+insert into pelicula values(2, 'Nueve reinas','01:54','Fabian Bielinsky','Argentina','2D');
+insert into pelicula values(3, 'Harry Potter y el caliz de fuego','02:37','Mike Newell','Reino Unido','3D');
+insert into pelicula values(4, 'Charly y la fabrica de chocolate','01:56','Tim Burton','Estados Unidos','3D');
+insert into pelicula values(5, 'El secreto de sus ojos','02:09','Juan Jose Campanella','Argentina','2D');
+insert into pelicula values(6, 'Relatos salvajes','01:59','Damian Szifron','Argentina','2D');
+insert into pelicula values(7, 'El codigo enigma','01:54','Morten Tyldum','Reino Unido','2D');
+insert into pelicula values(8, 'Avatar','02:41','James Cameron','Estados Unidos','3D');
+insert into pelicula values(9, 'Mision imposible: sentencia final','02:49','Christopher McQuarrie','Estados Unidos','4D');
+insert into pelicula values(10, 'Lilo & Stitch','01:48','Dean Fleischer-Camp','Estados Unidos','4D'); --La MEJOR pelicula del universo *(^o^)*
+insert into pelicula values(11, 'Roma','02:15','Dalfonso Cuaron','Mexico','2D');
+insert into pelicula values(12, 'Un asunto de familia','02:01','Hirokazu Koreeda','Japon','2D');
+insert into pelicula values(13, 'La sociedad de la nieve','02:24','Juan Antonio Bayona','España','2D');
+insert into pelicula values(14, 'El señor de los anillos: Las dos torres','02:59','Peter Jackson','Nueva Zelandia','3D');
+insert into pelicula values(15, 'Los increibles','01:55','Brad Bird','Estados Unidos','2D');
