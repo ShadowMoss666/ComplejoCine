@@ -8,7 +8,7 @@ drop table if exists envio_email;
 drop table if exists datos_de_prueba;
 drop table if exists funcion;
 
-create table cliente(
+create table cliente (
 	id_cliente int,
 	nombre text,
 	apellido text,

@@ -1,6 +1,7 @@
 package main
 
-import(
+No se olviden de hacer un gofmt -w antes de hacer el commit
+import (
 	"fmt"
 	
 	//para sql
@@ -10,7 +11,6 @@ import(
 	
 	//para leer archivos
 	"os"
-	
 )
 
 func leerArchivo(rutaArchivo string) string{

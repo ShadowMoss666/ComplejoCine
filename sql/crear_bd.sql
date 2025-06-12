@@ -1,3 +1,1 @@
-
 create database chauvet_diazortiz_invernizzi_orlandau_db1;
-
