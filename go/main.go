@@ -1,34 +1,33 @@
 package main
 
-No se olviden de hacer un gofmt -w antes de hacer el commit
 import (
 	"fmt"
-	
+
 	//para sql
 	"database/sql"
 	_ "github.com/lib/pq"
 	"log"
-	
+
 	//para leer archivos
 	"os"
 )
 
-func leerArchivo(rutaArchivo string) string{
+func leerArchivo(rutaArchivo string) string {
 	//leo el archivo
 	data, err := os.ReadFile(rutaArchivo)
-		if err != nil {
-			log.Fatal(err)
-		}
-	
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	//casteo el archivo a string
 	instruccionesEnString := string(data)
 	return instruccionesEnString
 }
 
-func main(){
-	
+func main() {
+
 	//conectar BD
-	db,err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
+	db, err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -40,7 +39,7 @@ func main(){
 		log.Fatal(err)
 	}
 
-	for{
+	for {
 		fmt.Println("\n## Menu ##")
 		fmt.Println("1 Crear base de datos")
 		fmt.Println("2 Crear tablas")
@@ -53,71 +52,71 @@ func main(){
 		fmt.Println("0 Salir")
 		fmt.Print("Opcion> ")
 
-		// Se lee la tecla presionada y se agrega en "opcion" 
-		opcion:= ""
-		fmt.Scanf("%s",&opcion)
+		// Se lee la tecla presionada y se agrega en "opcion"
+		opcion := ""
+		fmt.Scanf("%s", &opcion)
 		fmt.Printf("%s", opcion)
-		
-		switch opcion {
-			case "1":
-				fmt.Println(" Creando base de datos...")
 
-				_, err = db.Exec(leerArchivo("../sql/crear_bd.sql"))
-				if err != nil {
-					log.Fatal(err)
-				}
-			
-			case "2":
-				fmt.Println(" Creando tablas...")
-				
-				_, err = db.Exec(leerArchivo("../sql/crear_tablas.sql"))
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-			case "3":
-				fmt.Println(" Agregando Pks y Fks...")
-				
-				_, err = db.Exec(leerArchivo("../sql/agregar_pks_fks.sql"))
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-			case "4":
-				fmt.Println(" Eliminando Pks y Fks...")
-				
-				_, err = db.Exec(leerArchivo("../sql/borrar_pks_fks.sql"))
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-			case "5":
-				fmt.Println(" Cargando datos desde JSON...")
-				
-				//solo carga datos de la tabla cliente y es hardcodeado!!
-				_, err = db.Exec(leerArchivo("../sql/insertar_datos.sql"))
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-				//de prueba, para ver si la tabla carga correctamente (no anda aún)
-				_, err = db.Exec("select * from cliente")
-				if err != nil {
-					log.Fatal(err)
-				}
-				
-			case "6":
-				fmt.Println(" Creando stored procedures y triggers...")
-				// ej: db.ejecutarsql(sql/stored_procedures.sql)
-			case "7":
-				fmt.Println(" Iniciando pruebas...")
-				// ej: db.iniciarpruebas()
-			case "8":
-				fmt.Println(" Cargando datos en BoltDB...")
-				// ej: db.cargarboltdb()
-			case "0":
-				fmt.Println(" Saliendo...")
-				return
+		switch opcion {
+		case "1":
+			fmt.Println(" Creando base de datos...")
+
+			_, err = db.Exec(leerArchivo("../sql/crear_bd.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+
+		case "2":
+			fmt.Println(" Creando tablas...")
+
+			_, err = db.Exec(leerArchivo("../sql/crear_tablas.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+
+		case "3":
+			fmt.Println(" Agregando Pks y Fks...")
+
+			_, err = db.Exec(leerArchivo("../sql/agregar_pks_fks.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+
+		case "4":
+			fmt.Println(" Eliminando Pks y Fks...")
+
+			_, err = db.Exec(leerArchivo("../sql/borrar_pks_fks.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+
+		case "5":
+			fmt.Println(" Cargando datos desde JSON...")
+
+			//solo carga datos de la tabla cliente y es hardcodeado!!
+			_, err = db.Exec(leerArchivo("../sql/insertar_datos.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+
+			//de prueba, para ver si la tabla carga correctamente (no anda aún)
+			_, err = db.Exec("select * from cliente")
+			if err != nil {
+				log.Fatal(err)
+			}
+
+		case "6":
+			fmt.Println(" Creando stored procedures y triggers...")
+			// ej: db.ejecutarsql(sql/stored_procedures.sql)
+		case "7":
+			fmt.Println(" Iniciando pruebas...")
+			// ej: db.iniciarpruebas()
+		case "8":
+			fmt.Println(" Cargando datos en BoltDB...")
+			// ej: db.cargarboltdb()
+		case "0":
+			fmt.Println(" Saliendo...")
+			return
 		}
 	}
 }
