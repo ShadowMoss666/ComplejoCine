@@ -9,12 +9,19 @@ declare
 	v_hora_fin time;
 	v_id_pelicula int;
 	v_butacas_disponibles int;
+	
+	fecha_hora_fin timestamp;
+	duracion_pelicula interval; 
+	ret_id_funcion int;
+
 begin
 	--Verifico que la sala exista
 	select id_sala into v_id_sala from sala_cine where id_sala = _id_sala;
 	if not found then
 		insert into error (motivo,f_error) values('?id de sala no valido', now());
 		return -1;
+	else
+		select capacidad_total into v_butacas_disponibles from sala_cine where id_sala = v_id_sala;
 	end if;
 	
 	--Verifico que la pelicula exista
@@ -22,6 +29,13 @@ begin
 	if not found then
 		insert into error (motivo, f_error) values('?id de pelicula no valido', now());
 		return -1;
+	else
+		if (select formato from sala_cine where v_id_sala = id_sala) != (select formato from pelicula where v_id_pelicula = id_pelicula) then
+			insert into error (motivo, f_error) values('?sala no habilitada para el formato de la pelicula', now());
+			return -1;
+		end if;
+	
+	duracion_pelicula := (select duracion from pelicula where id_pelicula = v_id_pelicula);	
 	end if;
 
 	--Verifico que no se quiera crear una funcion en el pasado
@@ -30,8 +44,25 @@ begin
 		return -1;
 	end if;
 
+	if v_id_sala in (select id_sala from funcion where id_sala = v_id_sala) then
+		if _fecha_hora_inicio between ((select fecha_inicio from funcion where v_id_sala = id_sala) + (select hora_inicio from funcion where v_id_sala = id_sala)) and ((select fecha_fin from funcion where v_id_sala = id_sala) + (select hora_fin from funcion where v_id_sala = _id_sala)) then
+			insert into error (motivo, f_error) values('?no se permite solapar funciones en una sala', now());
+			return -1;
+		end if;
+	end if;
+v_fecha_inicio := _fecha_hora_inicio::date;
+v_hora_inicio := _fecha_hora_inicio::time;
+fecha_hora_fin := _fecha_hora_inicio + duracion_pelicula;
+v_fecha_fin := fecha_hora_fin::date;
+v_hora_fin := fecha_hora_fin::time;
+
+insert into funcion (id_sala,fecha_inicio, hora_inicio, fecha_fin, hora_fin, id_pelicula, butacas_disponibles) values(v_id_sala, v_fecha_inicio, v_hora_inicio, v_fecha_fin, v_hora_fin, v_id_pelicula, v_butacas_disponibles) returning id_funcion into ret_id_funcion;
+
+return ret_id_funcion;
+
 end;
 $$ language plpgsql;
+
 
 
 

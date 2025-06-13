@@ -37,7 +37,7 @@ create table pelicula(
 );
 
 create table funcion(
-	id_funcion int,
+	id_funcion serial,
 	id_sala int,
 	fecha_inicio date,
 	hora_inicio time,
