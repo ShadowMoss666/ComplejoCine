@@ -46,7 +46,7 @@ func main() {
 		fmt.Println("3 Agregar Pks y Fks")
 		fmt.Println("4 Eliminar Pks y Fks")
 		fmt.Println("5 Cargar datos desde JSON")
-		fmt.Println("6 Crer stored procedures y trigger")
+		fmt.Println("6 Crear stored procedures y trigger")
 		fmt.Println("7 Iniciar pruebas con datos_de_prueba.json")
 		fmt.Println("8 Cargar datos en BoltDB")
 		fmt.Println("0 Salir")
@@ -107,10 +107,29 @@ func main() {
 
 		case "6":
 			fmt.Println(" Creando stored procedures y triggers...")
-			// ej: db.ejecutarsql(sql/stored_procedures.sql)
+			
+			//Apertura de función
+			_, err = db.Exec(leerArchivo("../sql/sp_triggers/apertura_de_funcion.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+			
+			
+			//Reserva de butaca
+			_, err = db.Exec(leerArchivo("../sql/sp_triggers/reserva_de_butaca.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+			
 		case "7":
+			//No imprime aún!
 			fmt.Println(" Iniciando pruebas...")
-			// ej: db.iniciarpruebas()
+			
+			_, err = db.Exec("select aperturafuncion(1,'2025-06-27 14:00',6)")
+			if err != nil {
+				log.Fatal(err)
+			}
+			
 		case "8":
 			fmt.Println(" Cargando datos en BoltDB...")
 			// ej: db.cargarboltdb()
