@@ -25,14 +25,71 @@
 --funcion.
 
 create or replace function reserva_de_butaca(
-	id_funcion int, 
-	id_cliente date, 
-	numero_fila time, 
-	numero_butaca int
+	id_funcion_a_reservar int, 
+	id_cliente_a_reservar int, 
+	nro_fila_a_reservar int, 
+	nro_butaca_a_reservar int
 
 ) returns boolean as $$
-begin
-    raise notice 'prueba :D';
-end;
 
+declare
+	--Datos de la butaca a reservar
+	v_id_funcion int;
+	v_nro_fila int;
+	v_nro_butaca int;
+	v_estado char;
+
+begin
+
+	--Verificacion de que exista la funcion a reservar
+	select id_funcion into v_id_funcion from funcion where id_funcion = id_funcion_a_reservar;
+	if not found then
+		insert into error (motivo,operacion,f_error) values('?id de función no válido','reserva butaca', now());
+		return false;
+	end if;
+	
+	--Verificación de que haya butacas disponibles
+	select butacas_disponibles from funcion where id_funcion = v_id_funcion;
+	if butacas_disponibles = 0 then --tengo duda con sintaxis
+		insert into error (motivo,operacion,f_error) values('?sala completa para la función','reserva butaca', now());
+		return false;
+	end if;
+	
+	--Verificacion de fila válida
+	if numero_fila_a_reservar > sala_cine.nro_filas or --duda con sintaxis, falta verificar si es menor a 0
+	 numero_butaca_a_reservar > sala_cine.nro_filas then
+		insert into error (motivo,operacion,f_error) values('?no existe número de fila ó butaca','reserva butaca', now());
+		return false;
+	end if;
+	
+	v_nro_fila:= numero_fila_a_reservar;
+	v_nro_butaca:= numero_butaca_a_reservar;
+	
+	
+	--Verificacion de butaca disponible
+	select estado into v_estado from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
+	if estado = 'reservada' or estado = 'comprada' then
+		insert into error (motivo,operacion,f_error) values('?butaca no disponible para la función','reserva butaca', now());
+		return false;
+	end if;
+
+	
+	--Reserva de butaca (ya pasó las verificaciones y significa que se encuentra disponible)
+	if v_estado = 'anulada' then
+		--tengo que ver si puedo refactorizar!
+		update butaca_por_funcion set id_cliente = id_cliente_a_reservar where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+		update butaca_por_funcion set estado = 'reservada' where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+		--FALTARIA RESTAR BUTACA!
+		--FALTARIA MANDAR MAIL!
+		
+		return true;
+	end if;
+	
+	insert into butaca_por_funcion values (v_id_funcion,v_nro_fila,v_nro_butaca,id_cliente_a_reservar,'reservada');
+	--FALTARIA RESTAR BUTACA!
+	--FALTARIA MANDAR MAIL!
+	
+	return true;
+
+end;
 $$ language plpgsql;
