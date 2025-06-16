@@ -35,6 +35,7 @@ create or replace function reserva_de_butaca(
 declare
 	--Datos de la butaca a reservar
 	v_id_funcion int;
+	v_id_cliente int;
 	v_nro_fila int;
 	v_nro_butaca int;
 	v_estado char;
@@ -45,6 +46,13 @@ begin
 	select id_funcion into v_id_funcion from funcion where id_funcion = id_funcion_a_reservar;
 	if not found then
 		insert into error (motivo,operacion,f_error) values('?id de función no válido','reserva butaca', now());
+		return false;
+	end if;
+	
+	--Verificación de que exista el cliente que reserva
+	select id_cliente into v_id_cliente from cliente where id_cliente = id_cliente_a_reservar;
+	if not found then
+		insert into error (motivo,operacion,f_error) values('?id de cliente no válido','reserva butaca', now());
 		return false;
 	end if;
 	
@@ -74,7 +82,7 @@ begin
 	end if;
 
 	
-	--Reserva de butaca (ya pasó las verificaciones y significa que se encuentra disponible)
+	--Reserva de butaca (ya pasó las verificaciones y significa que la butaca se encuentra disponible)
 	if v_estado = 'anulada' then
 		--tengo que ver si puedo refactorizar!
 		update butaca_por_funcion set id_cliente = id_cliente_a_reservar where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
