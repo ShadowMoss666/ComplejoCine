@@ -40,9 +40,13 @@ declare
 	v_nro_butaca int;
 	v_estado char;
 
+	--Datos de la sala y la función(no sé si es necesario guardarlos)
+	v_butacas_disponibles int;
+	v_nro_filas_sala int;
+	v_nro_butacas_por_fila_sala int;
 begin
 
-	--Verificacion de que exista la funcion a reservar
+	--Verificación de que exista la funcion a reservar
 	select id_funcion into v_id_funcion from funcion where id_funcion = id_funcion_a_reservar;
 	if not found then
 		insert into error (motivo,operacion,f_error) values('?id de función no válido','reserva butaca', now());
@@ -57,15 +61,18 @@ begin
 	end if;
 	
 	--Verificación de que haya butacas disponibles
-	select butacas_disponibles from funcion where id_funcion = v_id_funcion;
-	if butacas_disponibles = 0 then --tengo duda con sintaxis
+	select butacas_disponibles into v_butacas_disponibles from funcion where id_funcion = v_id_funcion;
+	if v_butacas_disponibles = 0 then --DUDA: No sé si es necesario guardar butacas_disponibles en una variable,
+									  --según la seccion 41.5.2 y 41.5.3 de la documentación entendí que no: puedo usar perform pero no entendí cómo
 		insert into error (motivo,operacion,f_error) values('?sala completa para la función','reserva butaca', now());
 		return false;
 	end if;
 	
-	--Verificacion de fila válida
-	if numero_fila_a_reservar > sala_cine.nro_filas or --duda con sintaxis, falta verificar si es menor a 0
-	 numero_butaca_a_reservar > sala_cine.nro_filas then
+	--Verificación de fila y butaca válida
+	select nro_filas,nro_butacas_por_fila into v_nro_filas_sala,v_nro_butacas_por_fila_sala from funcion,sala_cine where funcion.id_sala = sala_cine.id_sala;
+	
+	if nro_fila_a_reservar > v_nro_filas_sala or --DUDA: Igual que el item anterior
+	 nro_butaca_a_reservar > v_nro_butacas_por_fila_sala then
 		insert into error (motivo,operacion,f_error) values('?no existe número de fila ó butaca','reserva butaca', now());
 		return false;
 	end if;
@@ -74,7 +81,7 @@ begin
 	v_nro_butaca:= numero_butaca_a_reservar;
 	
 	
-	--Verificacion de butaca disponible
+	--Verificación de butaca disponible
 	select estado into v_estado from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
 	if estado = 'reservada' or estado = 'comprada' then
 		insert into error (motivo,operacion,f_error) values('?butaca no disponible para la función','reserva butaca', now());
