@@ -33,15 +33,15 @@ create or replace function reserva_de_butaca(
 ) returns boolean as $$
 
 declare
-	--Datos de la butaca a reservar
+	--Datos de la butaca de la función a reservar
 	v_id_funcion int;
 	v_id_cliente int;
+	v_butacas_disponibles int;
 	v_nro_fila int;
 	v_nro_butaca int;
 	v_estado char;
 
-	--Datos de la sala y la función(no sé si es necesario guardarlos)
-	v_butacas_disponibles int;
+	--Datos de la sala(no sé si es necesario guardarlos)
 	v_nro_filas_sala int;
 	v_nro_butacas_por_fila_sala int;
 begin
@@ -77,31 +77,34 @@ begin
 		return false;
 	end if;
 	
-	v_nro_fila:= numero_fila_a_reservar;
-	v_nro_butaca:= numero_butaca_a_reservar;
+	v_nro_fila:= nro_fila_a_reservar;
+	v_nro_butaca:= nro_butaca_a_reservar;
 	
 	
 	--Verificación de butaca disponible
 	select estado into v_estado from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
-	if estado = 'reservada' or estado = 'comprada' then
+	if v_estado = 'reservada' or v_estado = 'comprada' then
 		insert into error (motivo,operacion,f_error) values('?butaca no disponible para la función','reserva butaca', now());
 		return false;
 	end if;
 
 	
 	--Reserva de butaca (ya pasó las verificaciones y significa que la butaca se encuentra disponible)
+	
+	v_butacas_disponibles = v_butacas_disponibles - 1;
+	
 	if v_estado = 'anulada' then
 		--tengo que ver si puedo refactorizar!
 		update butaca_por_funcion set id_cliente = id_cliente_a_reservar where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
 		update butaca_por_funcion set estado = 'reservada' where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
-		--FALTARIA RESTAR BUTACA!
+		update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
 		--FALTARIA MANDAR MAIL!
 		
 		return true;
 	end if;
 	
 	insert into butaca_por_funcion values (v_id_funcion,v_nro_fila,v_nro_butaca,id_cliente_a_reservar,'reservada');
-	--FALTARIA RESTAR BUTACA!
+	update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
 	--FALTARIA MANDAR MAIL!
 	
 	return true;

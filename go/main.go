@@ -125,7 +125,27 @@ func main() {
 			//No imprime aún!
 			fmt.Println(" Iniciando pruebas...")
 			
+			_, err = db.Exec("select aperturafuncion(2,'2025-06-27 15:00',3)")
+			if err != nil {
+				log.Fatal(err)
+			}
+			
 			_, err = db.Exec("select aperturafuncion(1,'2025-06-27 14:00',6)")
+			if err != nil {
+				log.Fatal(err)
+			}
+			
+			_, err = db.Exec("select aperturafuncion(9,'2025-06-27 15:00',3)")
+			if err != nil {
+				log.Fatal(err)
+			}
+			
+			_, err = db.Exec("select reserva_de_butaca(1,15,13,14)")
+			if err != nil {
+				log.Fatal(err)
+			}
+			
+			_, err = db.Exec("select reserva_de_butaca(1,15,10,5)")
 			if err != nil {
 				log.Fatal(err)
 			}
