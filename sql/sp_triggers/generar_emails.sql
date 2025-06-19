@@ -28,7 +28,7 @@ begin
 	from cliente cl, butaca_por_funcion b, funcion fu, sala_cine sa, pelicula pe
 	where cl.id_cliente = b.id_cliente
 	and fu.id_funcion = b.id_funcion
-	and sa.id_sala = b.id_sala
+	and sa.id_sala = fu.id_sala
 	and pe.id_pelicula = fu.id_pelicula
 	and cl.id_cliente = p_id_cliente
 	and b.id_funcion = p_id_funcion
