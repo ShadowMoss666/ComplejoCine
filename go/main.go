@@ -126,11 +126,16 @@ func main() {
 				log.Fatal(err)
 			}
 			
-
+			//Probar sistema
+			_, err = db.Exec(leerArchivo("../sql/sp_triggers/probar_sistema.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+			
 		case "7":
 			fmt.Println(" Iniciando pruebas...")
 			
-			_, err = db.Exec(leerArchivo("../sql/sp_triggers/probar_sistema.sql"))
+			_, err = db.Exec("select probar_sistema()")
 			if err != nil {
 				log.Fatal(err)
 			}
