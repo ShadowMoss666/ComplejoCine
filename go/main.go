@@ -121,6 +121,12 @@ func main() {
 				log.Fatal(err)
 			}
 			
+			//Generar emails
+			_, err = db.Exec(leerArchivo("../sql/sp_triggers/generar_emails.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
+			
 		case "7":
 			//No imprime aún!
 			fmt.Println(" Iniciando pruebas...")

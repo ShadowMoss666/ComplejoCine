@@ -11,7 +11,7 @@ declare
 	v_nombre_cliente text;
 	v_nombre_sala text;
 	v_titulo_pelicula text;
-	v_formato pelicula text;
+	v_formato_pelicula text;
 	v_fecha date;
 	v_hora time;
 	v_asunto text;
@@ -43,7 +43,7 @@ begin
 	elseif p_operacion = 'anulacion' then
 		v_asunto := 'Jarcines de Noviembre - anulaciòn de reserva';
 	else
-		raise noteice 'operacion no valida!';
+		raise notice 'operacion no valida!';
 		return;
 	end if;
 
