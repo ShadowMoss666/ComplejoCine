@@ -62,8 +62,7 @@ begin
 	
 	--Verificación de que haya butacas disponibles
 	select butacas_disponibles into v_butacas_disponibles from funcion where id_funcion = v_id_funcion;
-	if v_butacas_disponibles = 0 then --DUDA: No sé si es necesario guardar butacas_disponibles en una variable,
-									  --según la seccion 41.5.2 y 41.5.3 de la documentación entendí que no: puedo usar perform pero no entendí cómo
+	if v_butacas_disponibles = 0 then 
 		insert into error (motivo,operacion,f_error) values('?sala completa para la función','reserva butaca', now());
 		return false;
 	end if;
@@ -71,8 +70,13 @@ begin
 	--Verificación de fila y butaca válida
 	select nro_filas,nro_butacas_por_fila into v_nro_filas_sala,v_nro_butacas_por_fila_sala from funcion,sala_cine where funcion.id_sala = sala_cine.id_sala;
 	
-	if nro_fila_a_reservar > v_nro_filas_sala or --DUDA: Igual que el item anterior
-	 nro_butaca_a_reservar > v_nro_butacas_por_fila_sala then
+	--DUDA: No sé si es necesario guardar nro_filas y nro_butacas_por_fila en una variable,
+	--según la seccion 41.5.2 y 41.5.3 de la documentación entendí que no: puedo usar perform pero no entendí cómo
+	
+	if nro_fila_a_reservar > v_nro_filas_sala or
+	 nro_butaca_a_reservar > v_nro_butacas_por_fila_sala or
+	 nro_fila_a_reservar < 0 or
+	 nro_butaca_a_reservar < 0 then
 		insert into error (motivo,operacion,f_error) values('?no existe número de fila ó butaca','reserva butaca', now());
 		return false;
 	end if;
