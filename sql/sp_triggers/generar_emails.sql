@@ -38,6 +38,8 @@ begin
 	if v_email is null then
 		raise notice 'No existe registro para funciòn %, cliente %, fila %, butaca %',
 					p_id_funcion, p_id_cliente, p_nro_fila, p_nro_butaca;
+		return;
+	end if;
 
 -- CONSTRUIMOS EL ASUNTO DEL EMAIL
 	if p_operacion = 'reserva' then
