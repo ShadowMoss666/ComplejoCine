@@ -22,7 +22,7 @@ begin
 	--Verifico que la sala exista
 	select id_sala into v_id_sala from sala_cine where id_sala = _id_sala;
 	if not found then
-		insert into error (motivo,f_error) values('?id de sala no valido', now());
+		insert into error (motivo,f_error,operacion) values('?id de sala no valido', now(), 'nueva funcion');
 		return -1;
 	else
 		select (select nro_filas from sala_cine where v_id_sala = id_sala) * (select nro_butacas_por_fila from sala_cine where v_id_sala = id_sala) into v_butacas_disponibles;
@@ -31,11 +31,11 @@ begin
 	--Verifico que la pelicula exista
 	select id_pelicula into v_id_pelicula from pelicula where id_pelicula = _id_pelicula;
 	if not found then
-		insert into error (motivo, f_error) values('?id de pelicula no valido', now());
+		insert into error (motivo, f_error, operacion) values('?id de pelicula no valido', now(),'nueva funcion');
 		return -1;
 	else
 		if (select formato from sala_cine where v_id_sala = id_sala) != (select formato from pelicula where v_id_pelicula = id_pelicula) then
-			insert into error (motivo, f_error) values('?sala no habilitada para el formato de la pelicula', now());
+			insert into error (motivo, f_error, operacion) values('?sala no habilitada para el formato de la pelicula', now(), 'nueva funcion');
 			return -1;
 		end if;
 	
@@ -46,7 +46,7 @@ begin
 
 	--Verifico que no se quiera crear una funcion en el pasado
 	if _fecha_hora_inicio < current_date then
-		insert into error (motivo, f_error) values('?no se permite abrir una nueva funcion con retroactividad', now());
+		insert into error (motivo, f_error, operacion) values('?no se permite abrir una nueva funcion con retroactividad', now(), 'nueva operacion');
 		return -1;
 	end if;
 
@@ -55,7 +55,7 @@ begin
 		or (fecha_inicio + hora_inicio) between _fecha_hora_inicio and fecha_hora_fin
 	); 
 	if aux > 0 then	
-		insert into error (motivo, f_error) values('?no se permite solapar funciones en una sala', now());
+		insert into error (motivo, f_error, operacion) values('?no se permite solapar funciones en una sala', now(), 'nueva operacion');
 		return -1;
 	end if;
 
