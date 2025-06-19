@@ -79,14 +79,18 @@ begin
 		
 		update funcion set butacas_disponibles = v_butacas_disponibles 
 		where id_funcion = v_id_funcion;
-		--FALTARIA MANDAR MAIL!
+		
+		--Mandar Email
+		perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'reserva');
 		
 		return true;
 	end if;
 	
 	insert into butaca_por_funcion values (v_id_funcion,v_nro_fila,v_nro_butaca,id_cliente_a_reservar,'reservada');
 	update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
-	--FALTARIA MANDAR MAIL!
+	
+	--Mandar Email
+	perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'reserva');
 	
 	return true;
 
