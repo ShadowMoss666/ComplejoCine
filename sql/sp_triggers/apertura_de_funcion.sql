@@ -10,6 +10,7 @@ declare
 	v_id_pelicula int;
 	v_butacas_disponibles int;
 	
+	aux int;
 	fecha_hora_fin timestamp;
 	duracion_pelicula interval; 
 	ret_id_funcion int;
@@ -35,7 +36,9 @@ begin
 			return -1;
 		end if;
 	
-	duracion_pelicula := (select duracion from pelicula where id_pelicula = v_id_pelicula);	
+	duracion_pelicula := (select duracion from pelicula where id_pelicula = v_id_pelicula);
+
+	fecha_hora_fin := _fecha_hora_inicio + duracion_pelicula;
 	end if;
 
 	--Verifico que no se quiera crear una funcion en el pasado
@@ -44,15 +47,18 @@ begin
 		return -1;
 	end if;
 
-	if v_id_sala in (select id_sala from funcion where id_sala = v_id_sala) then
-		if _fecha_hora_inicio between ((select fecha_inicio from funcion where v_id_sala = id_sala) + (select hora_inicio from funcion where v_id_sala = id_sala)) and ((select fecha_fin from funcion where v_id_sala = id_sala) + (select hora_fin from funcion where v_id_sala = _id_sala)) then
-			insert into error (motivo, f_error) values('?no se permite solapar funciones en una sala', now());
-			return -1;
-		end if;
+	select count(*) into aux from funcion where v_id_sala = id_sala and (
+		_fecha_hora_inicio between (fecha_inicio + hora_inicio) and (fecha_fin + hora_fin) or fecha_hora_fin between (fecha_inicio + hora_inicio) and (fecha_fin + hora_fin)
+		or (fecha_inicio + hora_inicio) between _fecha_hora_inicio and fecha_hora_fin
+	); 
+	if aux > 0 then	
+		insert into error (motivo, f_error) values('?no se permite solapar funciones en una sala', now());
+		return -1;
 	end if;
+
+--Guardo las fechas y horas
 v_fecha_inicio := _fecha_hora_inicio::date;
 v_hora_inicio := _fecha_hora_inicio::time;
-fecha_hora_fin := _fecha_hora_inicio + duracion_pelicula;
 v_fecha_fin := fecha_hora_fin::date;
 v_hora_fin := fecha_hora_fin::time;
 
