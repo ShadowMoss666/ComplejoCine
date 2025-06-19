@@ -21,7 +21,7 @@ begin
 		insert into error (motivo,f_error) values('?id de sala no valido', now());
 		return -1;
 	else
-		select capacidad_total into v_butacas_disponibles from sala_cine where id_sala = v_id_sala;
+		select (select nro_filas from sala_cine where v_id_sala = id_sala) * (select nro_butacas_por_fila from sala_cine where v_id_sala = id_sala) into v_butacas_disponibles; 
 	end if;
 	
 	--Verifico que la pelicula exista
