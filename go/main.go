@@ -130,34 +130,7 @@ func main() {
 		case "7":
 			fmt.Println(" Iniciando pruebas...")
 			
-			_, err = db.Exec("select apertura_funcion(2,'2025-06-27 15:00',3)")
-			if err != nil {
-				log.Fatal(err)
-			}
-			
-			_, err = db.Exec("select apertura_funcion(1,'2025-06-27 14:00',6)")
-			if err != nil {
-				log.Fatal(err)
-			}
-			
-			_, err = db.Exec("select apertura_funcion(9,'2025-06-27 15:00',3)")
-			if err != nil {
-				log.Fatal(err)
-			}
-			
-			_, err = db.Exec("select reserva_de_butaca(1,15,13,14)")
-			if err != nil {
-				log.Fatal(err)
-			}
-			
-			_, err = db.Exec("select reserva_de_butaca(1,15,10,5)")
-			if err != nil {
-				log.Fatal(err)
-			}
-
-			//FALTAN LAS OPERACIONES DE COMPRA DE LA 6 A 10 Y LA OPCIONAL 12
-			
-			_, err = db.Exec("select reserva_de_butaca(2,20,18,5)")
+			_, err = db.Exec(leerArchivo("../sql/sp_triggers/probar_sistema.sql"))
 			if err != nil {
 				log.Fatal(err)
 			}
