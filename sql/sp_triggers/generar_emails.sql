@@ -35,6 +35,10 @@ begin
 	and b.nro_fila = p_nro_fila
 	and b.nro_butaca = p_nro_butaca;
 
+	if v_email is null then
+		raise notice 'No existe registro para funciòn %, cliente %, fila %, butaca %',
+					p_id_funcion, p_id_cliente, p_nro_fila, p_nro_butaca;
+
 -- CONSTRUIMOS EL ASUNTO DEL EMAIL
 	if p_operacion = 'reserva' then
 		v_asunto := 'Jardines de Noviembre - reserva de butaca';
