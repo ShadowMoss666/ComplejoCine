@@ -93,14 +93,7 @@ func main() {
 		case "5":
 			fmt.Println(" Cargando datos desde JSON...")
 
-			//solo carga datos de la tabla cliente y es hardcodeado!!
 			_, err = db.Exec(leerArchivo("../sql/insertar_datos.sql"))
-			if err != nil {
-				log.Fatal(err)
-			}
-
-			//de prueba, para ver si la tabla carga correctamente (no anda aún)
-			_, err = db.Exec("select * from cliente")
 			if err != nil {
 				log.Fatal(err)
 			}
@@ -120,6 +113,12 @@ func main() {
 			if err != nil {
 				log.Fatal(err)
 			}
+
+			//Compra de butaca. Este metodo todavía no está implementado
+			//_, err = db.Exec(leerArchivo("../sql/sp_triggers/compra_de_butaca.sql"))
+			//if err != nil {
+			//	log.Fatal(err)
+			//}
 			
 			//Generar emails
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/generar_emails.sql"))
@@ -127,21 +126,21 @@ func main() {
 				log.Fatal(err)
 			}
 			
+
 		case "7":
-			//No imprime aún!
 			fmt.Println(" Iniciando pruebas...")
 			
-			_, err = db.Exec("select aperturafuncion(2,'2025-06-27 15:00',3)")
+			_, err = db.Exec("select apertura_funcion(2,'2025-06-27 15:00',3)")
 			if err != nil {
 				log.Fatal(err)
 			}
 			
-			_, err = db.Exec("select aperturafuncion(1,'2025-06-27 14:00',6)")
+			_, err = db.Exec("select apertura_funcion(1,'2025-06-27 14:00',6)")
 			if err != nil {
 				log.Fatal(err)
 			}
 			
-			_, err = db.Exec("select aperturafuncion(9,'2025-06-27 15:00',3)")
+			_, err = db.Exec("select apertura_funcion(9,'2025-06-27 15:00',3)")
 			if err != nil {
 				log.Fatal(err)
 			}
@@ -155,10 +154,17 @@ func main() {
 			if err != nil {
 				log.Fatal(err)
 			}
+
+			//FALTAN LAS OPERACIONES DE COMPRA DE LA 6 A 10 Y LA OPCIONAL 12
 			
+			_, err = db.Exec("select reserva_de_butaca(2,20,18,5)")
+			if err != nil {
+				log.Fatal(err)
+			}
+
 		case "8":
 			fmt.Println(" Cargando datos en BoltDB...")
-			// ej: db.cargarboltdb()
+
 		case "0":
 			fmt.Println(" Saliendo...")
 			return

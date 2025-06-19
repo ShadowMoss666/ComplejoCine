@@ -71,7 +71,7 @@ create table error(
 );
 
 create table envio_email(
-	id_email int,
+	id_email serial,
 	f_generacion timestamp,
 	email_cliente text,
 	asunto text,
