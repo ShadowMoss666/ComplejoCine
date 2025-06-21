@@ -145,9 +145,9 @@ func main() {
 
 		case "8":
 			fmt.Println(" Cargando datos en BoltDB...")
-			guardarJSONEenBolt("../json/clientes.json", "clientes", "bolt.db")
-			guardarJSONEenBolt("../json/salas_de_cine.json", "salas", "bolt.db")
-			guardarJSONEenBolt("../json/peliculas.json", "peliculas", "bolt.db")
+			guardarJSONEnBolt("../json/clientes.json", "clientes", "bolt.db")
+			guardarJSONEnBolt("../json/salas_de_cine.json", "salas", "bolt.db")
+			guardarJSONEnBolt("../json/peliculas.json", "peliculas", "bolt.db")
 
 		case "0":
 			fmt.Println(" Saliendo...")

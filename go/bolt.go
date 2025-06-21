@@ -2,8 +2,8 @@ package main
 
 import (
 	"encoding/json" //  Para convertir structs o maps en JSON
-	"fmt"
 	"log" // Manejo de errores mas prolijos
+	"fmt"
 	"os"
 
 	bolt "go.etcd.io/bbolt" // Paquete de BoltDB para trabajar con bases de datos NoSQL
@@ -16,7 +16,7 @@ import (
 func guardarEnBolt(nombreDB string, bucket string, datos interface{}, id string) {
 	db, err := bolt.Open(nombreDB, 0600, nil) // Abre o crea si no existe, el archivo .db, 0600 son los permisos: solo lectura y escritura para el usuario
 	if err != nil {
-		log.fatal(err)
+		log.Fatal(err)
 	}
 	defer db.Close() // Convencion, buena practica (cierre de la base de datos)
 
@@ -31,12 +31,12 @@ func guardarEnBolt(nombreDB string, bucket string, datos interface{}, id string)
 		// Convierte "datos" a JSON([]bytes). BoltDB solo guarda bytes, asi que se convierte antes
 		jsonBytes, err := json.Marshal(datos)
 		// Error al convertir el objeto
-		if err != nill {
+		if err != nil {
 			return err
 		}
 
 		// Guarda datos en el bucket, usando id como clave, json como valor
-		return b.Put([]byte(id),  jsonBytes)
+		return b.Put([]byte(id), jsonBytes)
 	})
 
 	if err != nil {
@@ -48,7 +48,7 @@ func guardarEnBolt(nombreDB string, bucket string, datos interface{}, id string)
 // - ruta: ruta al archivo JSON(ej: "../json/clientes.json")
 // - bucket: nombre del bucket donde se guarda(ej: "clientes")
 // - nombreDB: nombre del archivo de la base BoltDB(ej: "bolt.db")
-func guardarJSONEenBolt(ruta string, butkcet string, nombreDB string) {
+func guardarJSONEnBolt(ruta string, bucket string, nombreDB string) {
 	file, err := os.ReadFile(ruta)
 	if err != nil {
 		log.Fatal(err)
@@ -65,7 +65,7 @@ func guardarJSONEenBolt(ruta string, butkcet string, nombreDB string) {
 
 	// Se recorre cada objeto (cada item es un map que representa una fila de datos)
 	for _, item := range lista {
-		id := fnt.Sprintf("%v", item["id_"+bucket[:len(bucket)-1]]) // Genera el valor de la clave para guardar en BoltDB (bucket="cliente", entonces "id_"+"cliente" = "id_cliente"
+		id := fmt.Sprintf("%v", item["id_"+bucket[:len(bucket)-1]]) // Genera el valor de la clave para guardar en BoltDB (bucket="cliente", entonces "id_"+"cliente" = "id_cliente"
 		guardarEnBolt(nombreDB, bucket, item, id)
 	}
 }
