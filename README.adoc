@@ -1,6 +1,8 @@
-= Informe Trabajo Practico
+= _Informe Trabajo Practico_
 
-== Archivo de entrada
+La funcion guardarJSONEnBolt carga un archivo JSOn, convierte su contenido en una lista de objetos, y los guarda uno por uno en BoltDB usando el ID como clave, El nombre del bucket (tabla equivalente) se pasa como parametro. Asi cargamos clientes, salas o peliculas de forma generica y reutilizable.
+
+== _Archivo de entrada_
 
 El archivo 'datos_json.xlsx' se encuentra en la carpeta 'recursos/' y contiene los mismos datos que los archivos '.json', organizados de manera visual para facilitar el análisis y la validación.
 

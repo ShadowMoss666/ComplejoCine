@@ -3,37 +3,40 @@ package main
 import (
 	"fmt"
 
-	//para sql
+	// Para sql
 	"database/sql"
 	_ "github.com/lib/pq"
 	"log"
 
-	//para leer archivos
+	// Para leer archivos
 	"os"
+
+	// Para bolt
+	"go.etcd.io/bbolt"
 )
 
 func leerArchivo(rutaArchivo string) string {
-	//leo el archivo
+	// Leo el archivo
 	data, err := os.ReadFile(rutaArchivo)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	//casteo el archivo a string
+	// Casteo el archivo a string
 	instruccionesEnString := string(data)
 	return instruccionesEnString
 }
 
 func main() {
 
-	//conectar BD
+	// Conectar BD
 	db, err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer db.Close()
 
-	//borrar BD al ejecutar el programa
+	// Borrar BD al ejecutar el programa
 	_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
 	if err != nil {
 		log.Fatal(err)
@@ -100,41 +103,41 @@ func main() {
 
 		case "6":
 			fmt.Println(" Creando stored procedures y triggers...")
-			
-			//Apertura de función
+
+			// Apertura de función
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/apertura_de_funcion.sql"))
 			if err != nil {
 				log.Fatal(err)
 			}
-			
-			
-			//Reserva de butaca
+
+
+			// Reserva de butaca
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/reserva_de_butaca.sql"))
 			if err != nil {
 				log.Fatal(err)
 			}
 
-			//Compra de butaca. Este metodo todavía no está implementado
+			// Compra de butaca. Este metodo todavía no está implementado
 			//_, err = db.Exec(leerArchivo("../sql/sp_triggers/compra_de_butaca.sql"))
 			//if err != nil {
 			//	log.Fatal(err)
 			//}
-			
-			//Generar emails
+
+			// Generar emails
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/generar_emails.sql"))
 			if err != nil {
 				log.Fatal(err)
 			}
-			
-			//Probar sistema
+
+			// Probar sistema
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/probar_sistema.sql"))
 			if err != nil {
 				log.Fatal(err)
 			}
-			
+
 		case "7":
 			fmt.Println(" Iniciando pruebas...")
-			
+
 			_, err = db.Exec("select probar_sistema()")
 			if err != nil {
 				log.Fatal(err)
@@ -142,6 +145,9 @@ func main() {
 
 		case "8":
 			fmt.Println(" Cargando datos en BoltDB...")
+			guardarJSONEenBolt("../json/clientes.json", "clientes", "bolt.db")
+			guardarJSONEenBolt("../json/salas_de_cine.json", "salas", "bolt.db")
+			guardarJSONEenBolt("../json/peliculas.json", "peliculas", "bolt.db")
 
 		case "0":
 			fmt.Println(" Saliendo...")
