@@ -1,21 +1,104 @@
 create or replace function compra_de_butaca(
-	id_funcion int, 
-	id_cliente date, 
-	numero_fila time, 
-	numero_butaca int
-) returns boolean as $$
+	id_funcion_a_comprar int, 
+	id_cliente_a_comprar int, 
+	nro_fila_a_comprar int, 
+	nro_butaca_a_comprar int
+
+) returns boolean as $$		--Inputs
+
 	
---declare
---	resultado record;
+declare		--Variables
+	v_id_funcion int;
+	v_id_cliente int;
+	v_butacas_disponibles int;
+	v_nro_fila int;
+	v_nro_butaca int;
+	v_estado char;
+
+	--Datos de la sala
+	v_nro_filas_sala int;
+	v_nro_butacas_por_fila_sala int;
+
 
 begin 
 	
-	--retornar true si se logra marcar la butaca como comprada
-	if
-		return true;
-	else
+	--Verificación de que el id de función exista
+	select id_funcion into v_id_funcion		--buscamos la id ingresada y la guardamos
+	from funcion where id_funcion = id_funcion_a_comprar;
+	if not found then		--si no la encuentra guardamos el error
+		insert into error (motivo,operacion,f_error) values('?id de función no válido','compra de butaca', now());
 		return false;
 	end if;
+	
+	--Verificación de que exista el cliente que compra
+	select id_cliente into v_id_cliente 	--buscamos la id ingresada y la guardamos
+	from cliente where id_cliente = id_cliente_a_comprar;
+	if not found then		--si no la encuentra guardamos el error
+		insert into error (motivo,operacion,f_error) values('?id de cliente no válido','compra de butaca', now());
+		return false;
+	end if;
+	
+	
+	--Verificación de que fila y butaca se encuentren dentro del rango válido
+	select nro_filas,nro_butacas_por_fila into v_nro_filas_sala,v_nro_butacas_por_fila_sala 
+	from funcion,sala_cine where funcion.id_sala = sala_cine.id_sala;
+	
+	if nro_fila_a_comprar > v_nro_filas_sala or		--tinen que estar dentro del rango
+	 nro_butaca_a_comprar > v_nro_butacas_por_fila_sala or
+	 nro_fila_a_comprar < 1 or		--no pueden ser numeros negativos o 0
+	 nro_butaca_a_comprar < 1 then
+		insert into error (motivo,operacion,f_error) values('?no existe número de fila ó butaca','compra de butaca', now());
+		return false;
+	end if;
+	
+	v_nro_fila:= nro_fila_a_comprar;	--guardamos las variables
+	v_nro_butaca:= nro_butaca_a_comprar;
+
+
+	--Verificación de butaca ocupada por otre cliente
+	select estado into v_estado 
+	from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
+	if v_estado = 'reservada' or v_estado = 'comprada' then		--si ya esta ocupada o reservada guardamos el error
+		insert into error (motivo,operacion,f_error) values('?butaca ocupada por otre cliente','compra de butaca', now());
+		return false;
+	end if;
+
+
+
+
+
+
+
+
+	--Compra de butaca 
+	--(ya pasó las verificaciones y significa que la butaca se encuentra disponible)
+	
+	v_butacas_disponibles = v_butacas_disponibles - 1;		--disminuimos la cantidad de butacas disponibles
+	
+	if v_estado = 'anulada' or v_estado = 'reservada' then		--si esta anulada o reservada por el mismo cliente
+		update butaca_por_funcion set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
+		where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+		
+		update funcion set butacas_disponibles = v_butacas_disponibles 
+		where id_funcion = v_id_funcion;
+		
+		--Mandar Email
+		perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
+		
+		return true;
+	end if;
+	
+	insert into butaca_por_funcion values (v_id_funcion,v_nro_fila,v_nro_butaca,id_cliente_a_comprar,'comprada');
+	update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
+	
+	--Mandar Email
+	perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
+	
+	return true;
+
+
+
+
 	
 end;
 
@@ -23,4 +106,4 @@ end;
 $$ language plpgsql;
 
 
---esto es algo muy basico para darme una idea de como hacer stored procedures
+
