@@ -69,3 +69,31 @@ func guardarJSONEnBolt(ruta string, bucket string, nombreDB string) {
 		guardarEnBolt(nombreDB, bucket, item, id)
 	}
 }
+
+// Funcion para visualizar las listas del punto 8
+fun listarBucket(nombreDB string, bucket string) {
+	db, err := bolt.OPen(nombreDB, 0600, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+
+	err = db.View(func(tx *bolt.Tx) error {
+		b := tx.Bucket([]byte(bucket))
+		if b == nil {
+			fmt.Printf("Bucket '%s' no encontrado.\n", bucket)
+			return nil
+		}
+
+		fmt.Printf("\n### Contenido del bucket '%s' ###\n", bucket)
+		return b.ForEach(func(k, v [] byte) error {
+			fmt.Printf("ID: %s\n", k)
+			fmt.Printf("Datos: %s\n", v)
+			fmt.Println("-------------------")
+			return nil
+		})
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+}

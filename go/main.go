@@ -145,6 +145,9 @@ func main() {
 			guardarJSONEnBolt("../json/clientes.json", "clientes", "bolt.db")
 			guardarJSONEnBolt("../json/salas_de_cine.json", "salas", "bolt.db")
 			guardarJSONEnBolt("../json/peliculas.json", "peliculas", "bolt.db")
+			
+			fmt.Println(" Verificando contenido del bucket 'cliente'... ")
+			listarBucket("bolt.db", "clientes")
 
 		case "0":
 			fmt.Println(" Saliendo...")
