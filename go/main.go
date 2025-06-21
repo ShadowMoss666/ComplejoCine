@@ -10,9 +10,6 @@ import (
 
 	// Para leer archivos
 	"os"
-
-	// Para bolt
-	"go.etcd.io/bbolt"
 )
 
 func leerArchivo(rutaArchivo string) string {
