@@ -71,8 +71,8 @@ func guardarJSONEnBolt(ruta string, bucket string, nombreDB string) {
 }
 
 // Funcion para visualizar las listas del punto 8
-fun listarBucket(nombreDB string, bucket string) {
-	db, err := bolt.OPen(nombreDB, 0600, nil)
+func listarBucket(nombreDB string, bucket string) {
+	db, err := bolt.Open(nombreDB, 0600, nil)
 	if err != nil {
 		log.Fatal(err)
 	}
