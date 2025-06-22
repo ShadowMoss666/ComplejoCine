@@ -8,22 +8,30 @@ El objetivo fue diseñar y desarrollar:
 - Una aplicacion de linea de comandos en Go para operar el sistema.
 - Una base de datos NoSQL en BoltDB para comparar modelos.
 
-== 2. _Estructura del repositorio_
+== 2. _Integrantes_
+
+- Chauvet Juan <chauvet-juan@hotmail.com>; 
+- Diaz_Ortiz Marcos <marcosdiazortiz@hotmail.com>; 
+- Invernizzi Luca <ldinvernizz@gmail.com>; 
+- Orlandau Agustin <nahuelorlan347@gmail.com>
+
+== 3. _Estructura del repositorio_
 
 - go/: Contiene la aplicacion en Go (main.go, bolt.go, go.mod, etc).
 - sql/: Scripts de SQL de creacion, carga y procedimientos almacenados.
 - sql/sp_triggers/: Stored procedures y triggers.
-- json/: Archivos de entrada en formato JSON. (estos archivos no se usan, ya que está hardcodeado)
+- json/: Archivos de entrada en formato JSON. (estos archivos no se usan ya que los insertamos manualmente)
 - bolt.db: Archivo generados por BoltDB con los datos requeridos.
 
-== 3. _Uso del sistema_
+== 4. _Uso del sistema_
 
 Para ejecutar el programa:
 
 - Posicionarse sobre la carpeta go: cd go/
 - Ejecutar comando: go run .
+- Luego visualizamos las tablas con PostgreSQL
 
-== 4. _Stored procedures implementados_
+== 5. _Stored procedures implementados_
 
 apertura_de_funcion:: 
 	Abre una funcion, con sus respectivos verificamientos, ids validos, que no se quiera abrir una funcion en el pasado y demas.
@@ -32,13 +40,13 @@ reserva_de_butaca::
 compra_de_butaca:: 
 	Compra una butaca (directa o tras reserva).  
 anular_reserva:: 
-	Anula una reserva existente. *(en desarrollo)*
+	Anula una reserva existente. *(no lo terminamos de implementar)*
 generar_email:: 
 	Genera emails automaticos para cada operacion.
 probar_sistema:: 
 	Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'. Esto inserta en la tabla de datos de prueba los valores que luego se usan para probar los sps.
 
-== 5. _Pruebas del Sistema_
+== 6. _Pruebas del Sistema_
 
 Se utilizan los datos de 'datos_de_prueba.json' para probar:
 
@@ -47,16 +55,9 @@ Se utilizan los datos de 'datos_de_prueba.json' para probar:
 - Emails generados.
 - Manejo de errores.
 
-== 6. _Problemas surgidos durante el proyecto_
+== 7. _Problemas surgidos durante el proyecto_
 
 - Problemas con la compra de butaca
 - Dificultad con la sintaxis en sql
 - Problema con la verificacion de fechas y solapamiento de funciones
 - Al principio no utilizabamos serial para los ids, luego se cambió
-
-== 7. _Integrantes_
-
-- Chauvet Juan <chauvet-juan@hotmail.com>; 
-- Diaz_Ortiz Marcos <marcosdiazortiz@hotmail.com>; 
-- Invernizzi Luca <ldinvernizz@gmail.com>; 
-- Orlandau Agustin <nahuelorlan347@gmail.com>
