@@ -23,16 +23,16 @@ insert into cliente values (19,'Niní','Marshall', 10535508, '1951-09-07', '15-9
 insert into cliente values (20,'Claudia','Lapacó', 30934609, '1961-08-03', '15-2005-4879', 'claudia@lapaco.com.ar');
 
 --inserts de salas de cine
-insert into sala_cine values(1, 'Maria Luisa Bemberg', '2D', 15, 12);
-insert into sala_cine values(2, 'Alfred Hitchcock', '2D', 15, 12);
-insert into sala_cine values(3, 'Martin Scorsese', '2D', 20, 15);
-insert into sala_cine values(4, 'Federico Fellini', '2D', 20, 15);
-insert into sala_cine values(5, 'Pino Solanas', '2D', 20, 15);
-insert into sala_cine values(6, 'Pedro Almodovar', '2D', 25, 20);
-insert into sala_cine values(7, 'Akira Kurosawa', '3D', 15, 12);
-insert into sala_cine values(8, 'Eliseo Subiela', '3D', 15, 12);
-insert into sala_cine values(9, 'Stanley Kubrick', '3D', 20, 15);
-insert into sala_cine values(10, 'Steven Spielberg', '4D', 15, 12);
+insert into sala_cine values(1, 'Maria Luisa Bemberg', '2D', 15, 12, 15*12);
+insert into sala_cine values(2, 'Alfred Hitchcock', '2D', 15, 12, 15*12);
+insert into sala_cine values(3, 'Martin Scorsese', '2D', 20, 15, 20*15);
+insert into sala_cine values(4, 'Federico Fellini', '2D', 20, 15, 20*15);
+insert into sala_cine values(5, 'Pino Solanas', '2D', 20, 15, 20*15);
+insert into sala_cine values(6, 'Pedro Almodovar', '2D', 25, 20, 25*20);
+insert into sala_cine values(7, 'Akira Kurosawa', '3D', 15, 12, 15*12);
+insert into sala_cine values(8, 'Eliseo Subiela', '3D', 15, 12, 15*12);
+insert into sala_cine values(9, 'Stanley Kubrick', '3D', 20, 15, 20*15);
+insert into sala_cine values(10, 'Steven Spielberg', '4D', 15, 12, 15*12);
 
 --inserts de peliculas
 insert into pelicula values(1, 'Memento','01:55','Christopher Nolan','Estados Unidos','2D');
