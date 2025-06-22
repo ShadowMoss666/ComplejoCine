@@ -41,6 +41,15 @@ begin
 	end if;
 	
 	
+	--Verificación de que haya butacas disponibles
+	select butacas_disponibles into v_butacas_disponibles 
+	from funcion where id_funcion = v_id_funcion;
+	if v_butacas_disponibles = 0 then 
+		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
+		values('compra de butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?sala completa para la función.');
+		return false;
+	end if;
+	
 	--Verificación de que fila y butaca se encuentren dentro del rango válido
 	select nro_filas,nro_butacas_por_fila into v_nro_filas_sala,v_nro_butacas_por_fila_sala 
 	from funcion,sala_cine where funcion.id_sala = sala_cine.id_sala;
