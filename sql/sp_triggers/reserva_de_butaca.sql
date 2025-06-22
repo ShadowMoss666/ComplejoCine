@@ -16,12 +16,13 @@ declare
 	v_estado text;
 
 	--Datos de la sala
+	v_id_sala int;
 	v_nro_filas_sala int;
 	v_nro_butacas_por_fila_sala int;
 begin
 
 	--Verificación de que exista la funcion a reservar
-	select id_funcion into v_id_funcion 
+	select id_funcion,id_sala into v_id_funcion,v_id_sala
 	from funcion where id_funcion = id_funcion_a_reservar;
 	if not found then
 		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
@@ -48,8 +49,8 @@ begin
 	end if;
 	
 	--Verificación de fila y butaca válida
-	select nro_filas,nro_butacas_por_fila into v_nro_filas_sala,v_nro_butacas_por_fila_sala 
-	from funcion,sala_cine where funcion.id_sala = sala_cine.id_sala;
+	select nro_filas,nro_butacas_por_fila into v_nro_filas_sala,v_nro_butacas_por_fila_sala
+	from sala_cine where id_sala = v_id_sala;
 	
 	if nro_fila_a_reservar > v_nro_filas_sala or
 	 nro_butaca_a_reservar > v_nro_butacas_por_fila_sala or
