@@ -30,7 +30,7 @@ begin
 		return false;
 	end if;
 	
-	--Verificación de que exista el cliente que compra
+	--Verificación de que exista el cliente que compra (verificacion que no estaba en las consignas)
 	select id_cliente into v_id_cliente 	--buscamos la id ingresada y la guardamos
 	from cliente where id_cliente = id_cliente_a_comprar;
 	if not found then		--si no la encuentra guardamos el error
@@ -73,12 +73,34 @@ begin
 	--Compra de butaca 
 	--(ya pasó las verificaciones y significa que la butaca se encuentra disponible)
 	
-	v_butacas_disponibles = v_butacas_disponibles - 1;		--disminuimos la cantidad de butacas disponibles
-	
-	if v_estado = 'anulada' or v_estado = 'reservada' then		--si esta anulada o reservada por el mismo cliente
-		update butaca_por_funcion set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
-		where nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+	if v_estado = 'reservada' then	--solo se puede comprar si esta reservada por el mismo cliente
+		if (select id_cliente from butaca_por_funcion	--si el cliente es el mismo
+			where id_funcion = v_id_funcion 
+			and nro_fila = v_nro_fila 
+			and nro_butaca = v_nro_butaca) = id_cliente_a_comprar then	
+			update butaca_por_funcion --lo ponemos como comprada
+			set estado = 'comprada' 
+			where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+
+			--((No se resta butaca disponible porque ya estaba reservada))
+			
+			perform generar_email(v_id_funcion, id_cliente_a_comprar, v_nro_fila, v_nro_butaca, 'comprada');
+
+			return true;
+			
+		else	--si esta reservada por otro cliente no se puede comprar
+			insert into error(motivo, operacion, f_error) values ('Butaca reservada por otre cliente', 'compra de butaca', now());
+			return false;
+			
+		end if;
 		
+		
+	elsif v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
+		update butaca_por_funcion 
+		set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
+		where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+		
+		v_butacas_disponibles := v_butacas_disponibles - 1;
 		update funcion set butacas_disponibles = v_butacas_disponibles 
 		where id_funcion = v_id_funcion;
 		
@@ -88,13 +110,23 @@ begin
 		return true;
 	end if;
 	
+	--si no estaba reservada ni anulada, ponemos la butaca como comprada
+	v_butacas_disponibles := v_butacas_disponibles - 1;
+	
 	insert into butaca_por_funcion values (v_id_funcion,v_nro_fila,v_nro_butaca,id_cliente_a_comprar,'comprada');
 	update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
+	
 	
 	--Mandar Email
 	perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
 	
 	return true;
+
+
+
+
+
+
 
 
 
