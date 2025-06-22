@@ -13,7 +13,7 @@ El objetivo fue diseñar y desarrollar:
 - go/: Contiene la aplicacion en Go (main.go, bolt.go, go.mod, etc).
 - sql/: Scripts de SQL de creacion, carga y procedimientos almacenados.
 - sql/sp_triggers/: Stored procedures y triggers.
-- json/: Archivos de entrada en formato JSON.
+- json/: Archivos de entrada en formato JSON. (estos archivos no se usan, ya que está hardcodeado)
 - bolt.db: Archivo generados por BoltDB con los datos requeridos.
 
 == 3. _Uso del sistema_
@@ -25,12 +25,12 @@ Para ejecutar el programa:
 
 == 4. _Stored procedures implementados_
 
-- apertura_de_funcion: Abre una funcion, valida solapamiento, formato, fechas, etc.
-- reserva_de_butaca: Reserva una butaca valida para un cliente.
-- compra_de_butaca: Compra una butaca (directa o tras reserva). *(en desarrollo)* 
-- anular_reserva: Anula una reserva existente. *(en desarrollo)*
-- generar_email: Genera emails automaticos para cada operacion.
-- probar_sistema: Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'.
+- apertura_de_funcion:: Abre una funcion, con sus respectivos verificamientos, ids validos, que no se quiera abrir una funcion en el pasado y demas.
+- reserva_de_butaca:: Reserva una butaca valida para un cliente, teniendo en cuenta que la funcion y el cliente existan, que la butaca esté disponible para reservar.
+- compra_de_butaca:: Compra una butaca (directa o tras reserva).  
+- anular_reserva:: Anula una reserva existente. *(en desarrollo)*
+- generar_email:: Genera emails automaticos para cada operacion.
+- probar_sistema:: Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'. Esto inserta en la tabla de datos de prueba los valores que luego se usan para probar los sps.
 
 == 5. _Pruebas del Sistema_
 
@@ -38,7 +38,6 @@ Se utilizan los datos de 'datos_de_prueba.json' para probar:
 
 - Creacion de funciones.
 - Reservas.- Compras.
-- Anulaciones.
 - Emails generados.
 - Manejo de errores.
 
@@ -46,6 +45,8 @@ Se utilizan los datos de 'datos_de_prueba.json' para probar:
 
 - Problemas con la compra de butaca
 - Dificultad con la sintaxis en sql
+- Problema con la verificacion de fechas y solapamiento de funciones
+- Al principio no utilizabamos serial para los ids, luego se cambió
 
 == 7. _Integrantes_
 
