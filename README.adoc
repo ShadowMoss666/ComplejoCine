@@ -1,11 +1,53 @@
-= _Informe Trabajo Practico_
+== 1. _Informe Trabajo Practico - Base de Datos 1 - Primer Semestre 2025_
 
-La funcion guardarJSONEnBolt carga un archivo JSOn, convierte su contenido en una lista de objetos, y los guarda uno por uno en BoltDB usando el ID como clave, El nombre del bucket (tabla equivalente) se pasa como parametro. Asi cargamos clientes, salas o peliculas de forma generica y reutilizable.
+Este trabajo practico consiste en la implementacion de un sistema de reserva y compra de entradas para el complejo de cines *Jardines de Noviembre*.
 
-== _Archivo de entrada_
+El objetivo fue diseñar y desarrollar:
+- Una base de datos relacional en PostgresSQL.
+- Una aplicacion de linea de comandos en Go para operar el sistema.
+- Una base de datos NoSQL en BoltDB para comparar modelos.
 
-El archivo 'datos_json.xlsx' se encuentra en la carpeta 'recursos/' y contiene los mismos datos que los archivos '.json', organizados de manera visual para facilitar el análisis y la validación.
+== 2. _Estructura del repositorio_
 
-== _Integrantes_
+- go/: Contiene la aplicacion en Go (main.go, bolt.go, go.mod, etc).
+- sql/: Scripts de SQL de creacion, carga y procedimientos almacenados.
+- sql/sp_triggers/: Stored procedures y triggers.
+- json/: Archivos de entrada en formato JSON.
+- bolt.db: Archivo generados por BoltDB con los datos requeridos.
 
-Chauvet Juan <chauvet-juan@hotmail.com>; Diaz_Ortiz Marcos <marcosdiazortiz@hotmail.com>; Invernizzi Luca <ldinvernizz@gmail.com>; Orlandau Agustin <nahuelorlan347@gmail.com>
+== 3. _Uso del sistema_
+
+Para ejecutar el programa:
+- Posicionarse sobre la carpeta go: cd go/
+- Ejecutar comando: go run .
+
+== 4. _Stored procedures implementados_
+
+- apertura_de_funcion: Abre una funcion, valida solapamiento, formato, fechas, etc.
+- reserva_de_butaca: Reserva una butaca valida para un cliente.
+- compra_de_butaca: Compra una butaca (directa o tras reserva). *(en desarrollo)* 
+- anular_reserva: Anula una reserva existente. *(en desarrollo)*
+- generar_email: Genera emails automaticos para cada operacion.
+- probar_sistema: Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'.
+
+== 5. _Pruebas del Sistema_
+
+Se utilizan los datos de 'datos_de_prueba.json' para probar:
+- Creacion de funciones.
+- Reservas.
+- Compras.
+- Anulaciones.
+- Emails generados.
+- Manejo de errores.
+
+== 6. _Problemas surgidos durante el proyecto_
+
+- Problemas con la compra de butaca
+- Dificultad con la sintaxis en sql
+
+== 7. _Integrantes_
+
+- Chauvet Juan <chauvet-juan@hotmail.com>; 
+- Diaz_Ortiz Marcos <marcosdiazortiz@hotmail.com>; 
+- Invernizzi Luca <ldinvernizz@gmail.com>; 
+- Orlandau Agustin <nahuelorlan347@gmail.com>
