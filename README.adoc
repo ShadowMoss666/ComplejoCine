@@ -3,6 +3,7 @@
 Este trabajo practico consiste en la implementacion de un sistema de reserva y compra de entradas para el complejo de cines *Jardines de Noviembre*.
 
 El objetivo fue diseñar y desarrollar:
+
 - Una base de datos relacional en PostgresSQL.
 - Una aplicacion de linea de comandos en Go para operar el sistema.
 - Una base de datos NoSQL en BoltDB para comparar modelos.
@@ -18,6 +19,7 @@ El objetivo fue diseñar y desarrollar:
 == 3. _Uso del sistema_
 
 Para ejecutar el programa:
+
 - Posicionarse sobre la carpeta go: cd go/
 - Ejecutar comando: go run .
 
@@ -33,6 +35,7 @@ Para ejecutar el programa:
 == 5. _Pruebas del Sistema_
 
 Se utilizan los datos de 'datos_de_prueba.json' para probar:
+
 - Creacion de funciones.
 - Reservas.- Compras.
 - Anulaciones.
