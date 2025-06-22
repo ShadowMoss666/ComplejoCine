@@ -1,6 +1,3 @@
--- convención de nombres de variables
--- en Go: cantidadDeProductos
--- en SQL: cantidad_de_productos
 create or replace function apertura_funcion(_id_sala int,
 	_fecha_hora_inicio timestamp,
 	_id_pelicula int) returns int as $$

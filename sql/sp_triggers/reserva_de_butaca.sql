@@ -15,7 +15,7 @@ declare
 	v_nro_butaca int;
 	v_estado text;
 
-	--Datos de la sala(no sé si es necesario guardarlos)
+	--Datos de la sala
 	v_nro_filas_sala int;
 	v_nro_butacas_por_fila_sala int;
 begin

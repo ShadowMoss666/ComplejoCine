@@ -45,9 +45,9 @@ begin
 	if p_operacion = 'reserva' then
 		v_asunto := 'Jardines de Noviembre - reserva de butaca';
 	elseif p_operacion = 'compra' then
-		v_asunto := 'Jarcines de Noviembre - compra de butaca';
+		v_asunto := 'Jardines de Noviembre - compra de butaca';
 	elseif p_operacion = 'anulacion' then
-		v_asunto := 'Jarcines de Noviembre - anulaciòn de reserva';
+		v_asunto := 'Jardines de Noviembre - anulación de reserva';
 	else
 		raise notice 'operacion no valida!';
 		return;
