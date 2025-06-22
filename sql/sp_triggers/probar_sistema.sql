@@ -48,6 +48,13 @@ begin
 		
 		end if;
 		
+		--Compra de butaca
+		elseif v_operacion = 'compra de butaca' then
+			select id_funcion, id_cliente, nro_fila,nro_butaca into v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca
+			from datos_de_prueba where id_orden = i;
+			perform compra_de_butaca(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca);		
+
+		
 	end loop;
 	
 end;
