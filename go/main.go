@@ -114,11 +114,11 @@ func main() {
 				log.Fatal(err)
 			}
 
-			// Compra de butaca. Este metodo todavía no está implementado
-			//_, err = db.Exec(leerArchivo("../sql/sp_triggers/compra_de_butaca.sql"))
-			//if err != nil {
-			//	log.Fatal(err)
-			//}
+			// Compra de butaca
+			_, err = db.Exec(leerArchivo("../sql/sp_triggers/compra_de_butaca.sql"))
+			if err != nil {
+				log.Fatal(err)
+			}
 
 			// Generar emails
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/generar_emails.sql"))
