@@ -25,17 +25,17 @@ Para ejecutar el programa:
 
 == 4. _Stored procedures implementados_
 
-- apertura_de_funcion:: 
+apertura_de_funcion:: 
 	Abre una funcion, con sus respectivos verificamientos, ids validos, que no se quiera abrir una funcion en el pasado y demas.
-- reserva_de_butaca:: 
+reserva_de_butaca:: 
 	Reserva una butaca valida para un cliente, teniendo en cuenta que la funcion y el cliente existan, que la butaca esté disponible para reservar.
-- compra_de_butaca:: 
+compra_de_butaca:: 
 	Compra una butaca (directa o tras reserva).  
-- anular_reserva:: 
+anular_reserva:: 
 	Anula una reserva existente. *(en desarrollo)*
-- generar_email:: 
+generar_email:: 
 	Genera emails automaticos para cada operacion.
-- probar_sistema:: 
+probar_sistema:: 
 	Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'. Esto inserta en la tabla de datos de prueba los valores que luego se usan para probar los sps.
 
 == 5. _Pruebas del Sistema_
