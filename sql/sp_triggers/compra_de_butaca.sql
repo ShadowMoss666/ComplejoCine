@@ -95,7 +95,7 @@ begin
 		end if;
 		
 		
-	elsif v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
+	elseif v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
 		update butaca_por_funcion 
 		set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
 		where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
