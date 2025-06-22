@@ -66,7 +66,7 @@ begin
 	
 	--Verificación de butaca disponible
 	select estado into v_estado 
-	from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
+	from butaca_por_funcion where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = nro_butaca;
 	if v_estado = 'reservada' or v_estado = 'comprada' then
 		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
 		values('reserva butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?butaca no disponible para la función');

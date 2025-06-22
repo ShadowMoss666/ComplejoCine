@@ -46,7 +46,7 @@ begin
 	from funcion where id_funcion = v_id_funcion;
 	if v_butacas_disponibles = 0 then 
 		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
-		values('compra de butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?sala completa para la función.');
+		values('compra de butaca',id_funcion_a_comprar,nro_fila_a_comprar,nro_butaca_a_comprar,id_cliente_a_comprar,now(),'?sala completa para la función.');
 		return false;
 	end if;
 	
@@ -69,42 +69,43 @@ begin
 
 	--Verificación de butaca ocupada por otre cliente
 	select estado into v_estado 
-	from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
-	if v_estado = 'reservada' or v_estado = 'comprada' then		--si ya esta ocupada o reservada guardamos el error
-		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
-		values('compra de butaca',id_funcion_a_comprar,nro_fila_a_comprar,nro_butaca_a_comprar,id_cliente_a_comprar,now(),'?butaca ocupada por otre cliente');
+	from butaca_por_funcion 
+	where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+
+	if v_estado = 'comprada' or 
+	   (v_estado = 'reservada' and --Verificamos que no esté reservado por otro cliente
+		(select id_cliente 
+		 from butaca_por_funcion
+		 where id_funcion = v_id_funcion 
+		   and nro_fila = v_nro_fila 
+		   and nro_butaca = v_nro_butaca) != id_cliente_a_comprar) 
+	then
+		insert into error (operacion, id_funcion, nro_fila, nro_butaca, id_cliente, f_error, motivo) 
+		values ('compra de butaca', id_funcion_a_comprar, nro_fila_a_comprar, nro_butaca_a_comprar, id_cliente_a_comprar, now(), '?butaca ocupada por otre cliente');
 		return false;
 	end if;
-
 
 
 	--Compra de butaca 
 	--(ya pasó las verificaciones y significa que la butaca se encuentra disponible)
 	
-	if v_estado = 'reservada' then	--solo se puede comprar si esta reservada por el mismo cliente
-		if (select id_cliente from butaca_por_funcion	--si el cliente es el mismo
-			where id_funcion = v_id_funcion 
-			and nro_fila = v_nro_fila 
-			and nro_butaca = v_nro_butaca) = id_cliente_a_comprar then	
-			update butaca_por_funcion --lo ponemos como comprada
-			set estado = 'comprada' 
-			where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+	
+	if v_estado = 'reservada' then
+		update butaca_por_funcion --lo ponemos como comprada
+		set estado = 'comprada' 
+		where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
 
-			--((No se resta butaca disponible porque ya estaba reservada))
-			
-			perform generar_email(v_id_funcion, id_cliente_a_comprar, v_nro_fila, v_nro_butaca, 'comprada');
+		--((No se resta butaca disponible porque ya estaba reservada))
+		
+		--Mandar Email
+		perform generar_email(v_id_funcion, id_cliente_a_comprar, v_nro_fila, v_nro_butaca, 'comprada');
 
-			return true;
+		return true;
 			
-		else	--si esta reservada por otro cliente no se puede comprar
-			insert into error(motivo, operacion, f_error) values ('Butaca reservada por otre cliente', 'compra de butaca', now());
-			return false;
-			
-		end if;
+	end if;
 		
 		
-	else
-		if v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
+	if v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
 			update butaca_por_funcion 
 			set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
 			where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
@@ -117,9 +118,8 @@ begin
 			perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
 			
 			return true;
-		end if;
-		
 	end if;
+		
 	
 	--si no estaba reservada ni anulada, ponemos la butaca como comprada
 	v_butacas_disponibles := v_butacas_disponibles - 1;
@@ -127,21 +127,10 @@ begin
 	insert into butaca_por_funcion values (v_id_funcion,v_nro_fila,v_nro_butaca,id_cliente_a_comprar,'comprada');
 	update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
 	
-	
 	--Mandar Email
 	perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
 	
 	return true;
-
-
-
-
-
-
-
-
-
-
 	
 end;
 
