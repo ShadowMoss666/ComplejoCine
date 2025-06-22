@@ -13,7 +13,7 @@ declare
 	v_butacas_disponibles int;
 	v_nro_fila int;
 	v_nro_butaca int;
-	v_estado char;
+	v_estado text;
 
 	--Datos de la sala(no sé si es necesario guardarlos)
 	v_nro_filas_sala int;
@@ -24,7 +24,8 @@ begin
 	select id_funcion into v_id_funcion 
 	from funcion where id_funcion = id_funcion_a_reservar;
 	if not found then
-		insert into error (motivo,operacion,f_error) values('?id de función no válido','reserva butaca', now());
+		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
+		values('reserva butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?id de función no válido');
 		return false;
 	end if;
 	
@@ -32,7 +33,8 @@ begin
 	select id_cliente into v_id_cliente 
 	from cliente where id_cliente = id_cliente_a_reservar;
 	if not found then
-		insert into error (motivo,operacion,f_error) values('?id de cliente no válido','reserva butaca', now());
+		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
+		values('reserva butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?id de cliente no válido');
 		return false;
 	end if;
 	
@@ -40,7 +42,8 @@ begin
 	select butacas_disponibles into v_butacas_disponibles 
 	from funcion where id_funcion = v_id_funcion;
 	if v_butacas_disponibles = 0 then 
-		insert into error (motivo,operacion,f_error) values('?sala completa para la función','reserva butaca', now());
+		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
+		values('reserva butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?sala completa para la función.');
 		return false;
 	end if;
 	
@@ -52,7 +55,8 @@ begin
 	 nro_butaca_a_reservar > v_nro_butacas_por_fila_sala or
 	 nro_fila_a_reservar < 1 or
 	 nro_butaca_a_reservar < 1 then
-		insert into error (motivo,operacion,f_error) values('?no existe número de fila ó butaca','reserva butaca', now());
+		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
+		values('reserva butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?no existe número de fila ó butaca');
 		return false;
 	end if;
 	
@@ -64,7 +68,8 @@ begin
 	select estado into v_estado 
 	from butaca_por_funcion where nro_fila = v_nro_fila and nro_butaca = nro_butaca;
 	if v_estado = 'reservada' or v_estado = 'comprada' then
-		insert into error (motivo,operacion,f_error) values('?butaca no disponible para la función','reserva butaca', now());
+		insert into error (operacion,id_funcion,nro_fila,nro_butaca,id_cliente,f_error,motivo) 
+		values('reserva butaca',id_funcion_a_reservar,nro_fila_a_reservar,nro_butaca_a_reservar,id_cliente_a_reservar,now(),'?butaca no disponible para la función');
 		return false;
 	end if;
 

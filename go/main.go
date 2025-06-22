@@ -107,7 +107,6 @@ func main() {
 				log.Fatal(err)
 			}
 
-
 			// Reserva de butaca
 			_, err = db.Exec(leerArchivo("../sql/sp_triggers/reserva_de_butaca.sql"))
 			if err != nil {
@@ -145,7 +144,7 @@ func main() {
 			guardarJSONEnBolt("../json/clientes.json", "clientes", "bolt.db")
 			guardarJSONEnBolt("../json/salas_de_cine.json", "salas", "bolt.db")
 			guardarJSONEnBolt("../json/peliculas.json", "peliculas", "bolt.db")
-			
+
 			fmt.Println(" Verificando contenido del bucket 'cliente'... ")
 			listarBucket("bolt.db", "clientes")
 
