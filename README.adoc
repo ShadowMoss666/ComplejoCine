@@ -34,8 +34,7 @@ Para ejecutar el programa:
 
 Se utilizan los datos de 'datos_de_prueba.json' para probar:
 - Creacion de funciones.
-- Reservas.
-- Compras.
+- Reservas.- Compras.
 - Anulaciones.
 - Emails generados.
 - Manejo de errores.
