@@ -95,19 +95,22 @@ begin
 		end if;
 		
 		
-	elseif v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
-		update butaca_por_funcion 
-		set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
-		where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+	else
+		if v_estado = 'anulada' then		--si esta anulada la compra y restamos 1
+			update butaca_por_funcion 
+			set id_cliente = id_cliente_a_comprar,estado = 'comprada' 
+			where id_funcion = v_id_funcion and nro_fila = v_nro_fila and nro_butaca = v_nro_butaca;
+			
+			v_butacas_disponibles := v_butacas_disponibles - 1;
+			update funcion set butacas_disponibles = v_butacas_disponibles 
+			where id_funcion = v_id_funcion;
+			
+			--Mandar Email
+			perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
+			
+			return true;
+		end if;
 		
-		v_butacas_disponibles := v_butacas_disponibles - 1;
-		update funcion set butacas_disponibles = v_butacas_disponibles 
-		where id_funcion = v_id_funcion;
-		
-		--Mandar Email
-		perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
-		
-		return true;
 	end if;
 	
 	--si no estaba reservada ni anulada, ponemos la butaca como comprada
