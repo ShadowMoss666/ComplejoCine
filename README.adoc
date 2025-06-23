@@ -93,11 +93,13 @@ probar_sistema::
 	Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'. Esto inserta en la tabla de datos de prueba los valores que luego se usan para probar los sps.
 
 == 9. _Problemas surgidos durante el proyecto_
+Tuvimos diferentes problemas durante el desarrollo del trabajo, como por ejemplo problemas con la verificacion y manejo de fechas y solapamiento de funciones.
+Con las verificaciones para comprar y reservar butacas.
+Pero principalmente tuvimos dificultad con la sintaxis en sql, fue un problema que persistió durante todo el trabajo. 
+Si bien utilizando de referencia los ejemplos en clase nos sirvió para resolver los aspectos más básicos de la sintaxis y la creación del programa, 
+fue con la ayuda de la documentación de PostgreSQL que nos despejamos las dudas mas específicas del lenguaje. Como por ejemplo, para las query y obtención de datos de las tablas para luego evaluarlas en condicionales.
 
-- Problemas con la compra de butaca
-- Dificultad con la sintaxis en sql
-- Problema con la verificacion de fechas y solapamiento de funciones
-- Al principio no utilizabamos serial para los ids, luego se cambió
+Una decisión de diseño del sistema, fue utilizar serial para los ids. Al comienzo utilizamos enteros como decía el enunciado. Sin embargo, revisando la documentación, nos pareció mas cómodo trabajar con esos tipos de enteros ya que nos servía para generar claves únicas para ciertas tablas (como la de funcion, error e email)
 
 == 10. _Conclusiones_
 El sistema desarrollado cumple con los requisitos planteados en el enunciado. 
