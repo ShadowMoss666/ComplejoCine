@@ -54,7 +54,7 @@ begin
 	end if;
 
 -- CONSTRUIMOS EL CUERPO DEL EMAIL
-	v_cuerpo := 'Estimade ' || v_nombre_cliente || ', su' || p_operacion || ' fue registrada.' ||
+	v_cuerpo := 'Estimade ' || v_nombre_cliente || ', su ' || p_operacion || ' fue registrada.' ||
 		E'\nSala: ' || v_nombre_sala ||
 		E'\nPelìcula: ' || v_titulo_pelicula ||
 		E'\nFormato: ' || v_formato_pelicula ||

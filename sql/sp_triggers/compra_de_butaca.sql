@@ -98,7 +98,7 @@ begin
 		--((No se resta butaca disponible porque ya estaba reservada))
 		
 		--Mandar Email
-		perform generar_email(v_id_funcion, id_cliente_a_comprar, v_nro_fila, v_nro_butaca, 'comprada');
+		perform generar_email(v_id_funcion, v_id_cliente, v_nro_fila, v_nro_butaca, 'compra');
 
 		return true;
 			
@@ -115,7 +115,7 @@ begin
 			where id_funcion = v_id_funcion;
 			
 			--Mandar Email
-			perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
+			perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'compra');
 			
 			return true;
 	end if;
@@ -128,7 +128,7 @@ begin
 	update funcion set butacas_disponibles = v_butacas_disponibles where id_funcion = v_id_funcion;
 	
 	--Mandar Email
-	perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'comprada');
+	perform generar_email(v_id_funcion,v_id_cliente,v_nro_fila,v_nro_butaca,'compra');
 	
 	return true;
 	
