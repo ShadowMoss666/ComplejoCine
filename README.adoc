@@ -15,13 +15,16 @@ El objetivo fue diseñar y desarrollar:
 - Invernizzi Luca <ldinvernizz@gmail.com>; 
 - Orlandau Agustin <nahuelorlan347@gmail.com>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> c1815a091da0150d2197d2747ae56e3f84611923
 == 3. _Estructura del repositorio_
 
 - go/: Contiene la aplicacion en Go (main.go, bolt.go, go.mod, etc).
 - sql/: Scripts de SQL de creacion, carga y procedimientos almacenados.
 - sql/sp_triggers/: Stored procedures y triggers.
-- json/: Archivos de entrada en formato JSON. (estos archivos no se usan, ya que está hardcodeado)
+- json/: Archivos de entrada en formato JSON. (estos archivos no se usan ya que los insertamos manualmente)
 - bolt.db: Archivo generados por BoltDB con los datos requeridos.
 
 == 4. _Uso del sistema_
@@ -30,6 +33,7 @@ Para ejecutar el programa:
 
 - Posicionarse sobre la carpeta go: cd go/
 - Ejecutar comando: go run .
+- Luego visualizamos las tablas con PostgreSQL
 
 == 5. _Stored procedures implementados_
 
@@ -40,7 +44,7 @@ reserva_de_butaca::
 compra_de_butaca:: 
 	Compra una butaca (directa o tras reserva).  
 anular_reserva:: 
-	Anula una reserva existente. *(en desarrollo)*
+	Anula una reserva existente. *(no lo terminamos de implementar)*
 generar_email:: 
 	Genera emails automaticos para cada operacion.
 probar_sistema:: 
@@ -61,5 +65,8 @@ Se utilizan los datos de 'datos_de_prueba.json' para probar:
 - Dificultad con la sintaxis en sql
 - Problema con la verificacion de fechas y solapamiento de funciones
 - Al principio no utilizabamos serial para los ids, luego se cambió
+<<<<<<< HEAD
 
 image::stitch.jpg[]
+=======
+>>>>>>> c1815a091da0150d2197d2747ae56e3f84611923
