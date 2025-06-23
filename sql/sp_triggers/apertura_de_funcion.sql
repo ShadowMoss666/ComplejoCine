@@ -68,7 +68,3 @@ return ret_id_funcion;
 
 end;
 $$ language plpgsql;
-
-
-
-

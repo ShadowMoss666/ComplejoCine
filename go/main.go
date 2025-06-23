@@ -27,14 +27,14 @@ func leerArchivo(rutaArchivo string) string {
 func main() {
 
 	// Conectar BD
-	db, err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
+	db, err := sql.Open("postgres", "user=postgres host=localhost dbname=chauvet_diazortiz_invernizzi_orlandau_db1 sslmode=disable")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer db.Close()
 
 	// Borrar BD al ejecutar el programa
-	_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
+	//_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
 	if err != nil {
 		log.Fatal(err)
 	}

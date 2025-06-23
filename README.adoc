@@ -93,17 +93,23 @@ probar_sistema::
 	Ejecuta transacciones en orden a partir de 'datos_de_prueba.json'. Esto inserta en la tabla de datos de prueba los valores que luego se usan para probar los sps.
 
 == 9. _Problemas surgidos durante el proyecto_
+
 Tuvimos diferentes problemas durante el desarrollo del trabajo, como por ejemplo problemas con la verificación y manejo de fechas y solapamiento de funciones.
+
 Con las verificaciones para comprar y reservar butacas.
+
 Pero principalmente tuvimos dificultad con la sintaxis en sql, fue un problema que persistió durante todo el trabajo. 
+
 Si bien utilizando de referencia los ejemplos en clase nos sirvió para resolver los aspectos más básicos de la sintaxis y la creación del programa, 
 fue con la ayuda de la documentación de PostgreSQL que nos despejamos las dudas mas específicas del lenguaje. Como por ejemplo, para las queries y obtención de datos de las tablas para luego evaluarlas en condicionales.
 
 Una decisión de diseño del sistema, fue utilizar serial para los ids. Al comienzo utilizamos enteros como decía el enunciado. Sin embargo, revisando la documentación, nos pareció mas cómodo trabajar con esos tipos de enteros ya que nos servía para generar claves únicas para ciertas tablas (como la de función, error e email)
 
 == 10. _Conclusiones_
+
 El sistema desarrollado cumple con los requisitos planteados en el enunciado. 
 Teniendo en cuenta que es la primera vez desarrollando con estas herramientas, logramos implementar las funcionalidades requeridas, incluyendo la gestión de reservas, compras de entradas y el envío automático de correos electrónicos a los clientes.
+
 A pesar de las dificultades presentadas durante el desarrollo de la base de datos, pudimos resolver los problemas de manera individual y grupal con la ayuda de la documentación y el material brindado en clase.
 
 image::stitch.jpg[]
