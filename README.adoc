@@ -15,10 +15,6 @@ El objetivo fue diseñar y desarrollar:
 - Invernizzi Luca <ldinvernizz@gmail.com>; 
 - Orlandau Agustin <nahuelorlan347@gmail.com>
 
-<<<<<<< HEAD
-
-=======
->>>>>>> c1815a091da0150d2197d2747ae56e3f84611923
 == 3. _Estructura del repositorio_
 
 - go/: Contiene la aplicacion en Go (main.go, bolt.go, go.mod, etc).
@@ -65,8 +61,5 @@ Se utilizan los datos de 'datos_de_prueba.json' para probar:
 - Dificultad con la sintaxis en sql
 - Problema con la verificacion de fechas y solapamiento de funciones
 - Al principio no utilizabamos serial para los ids, luego se cambió
-<<<<<<< HEAD
 
 image::stitch.jpg[]
-=======
->>>>>>> c1815a091da0150d2197d2747ae56e3f84611923
