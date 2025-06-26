@@ -26,19 +26,6 @@ func leerArchivo(rutaArchivo string) string {
 
 func main() {
 
-	// Conectar BD
-	db, err := sql.Open("postgres", "user=postgres host=localhost dbname=chauvet_diazortiz_invernizzi_orlandau_db1 sslmode=disable")
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer db.Close()
-
-	// Borrar BD al ejecutar el programa
-	_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
-	if err != nil {
-		log.Fatal(err)
-	}
-
 	for {
 		fmt.Println("\n## Menu ##")
 		fmt.Println("1 Crear base de datos")
@@ -61,11 +48,34 @@ func main() {
 		case "1":
 			fmt.Println(" Creando base de datos...")
 
+			// Conectar BD
+			db, err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
+			if err != nil {
+				log.Fatal(err)
+			}
+
+			// Borrar base si existe
+			_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
+			if err != nil {
+				log.Fatal(err)
+			}
+
+			// Crear base de datos
 			_, err = db.Exec(leerArchivo("../sql/crear_bd.sql"))
 			if err != nil {
 				log.Fatal(err)
 			}
 
+			// Cierro conexion a postgres
+			db.Close()
+			
+			// Conecto a la nueva base creada
+			db, err := sql.Open("postgres", "user=postgres host=localhost dbname=chauvet_diazortiz_invernizzi_orlandau_db1 sslmode=disable")
+			if err != nil {
+				log.Fatal(err)
+			}
+			
+			fmt.Println(" Base de datos creada y conexion establecida.")
 		case "2":
 			fmt.Println(" Creando tablas...")
 
@@ -145,8 +155,8 @@ func main() {
 			guardarJSONEnBolt("../json/salas_de_cine.json", "salas", "bolt.db")
 			guardarJSONEnBolt("../json/peliculas.json", "peliculas", "bolt.db")
 
-			// fmt.Println(" Verificando contenido del bucket 'cliente'... ")
-			// listarBucket("bolt.db", "clientes")
+			fmt.Println(" Verificando contenido del bucket 'cliente'... ")
+			listarBucket("bolt.db", "clientes")
 
 		case "0":
 			fmt.Println(" Saliendo...")
