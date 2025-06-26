@@ -18,13 +18,20 @@ func leerArchivo(rutaArchivo string) string {
 	if err != nil {
 		log.Fatal(err)
 	}
+	return string(data)
+}
 
-	// Casteo el archivo a string
-	instruccionesEnString := string(data)
-	return instruccionesEnString
+func conectarABase(prueba string) *sql.DB {
+	db, err := sql.Open("postgres", "user=postgres host=localhost dbname="+ prueba +" sslmode=disable")
+	if err != nil {
+		log.Fatal(err)
+	}
+	return db
 }
 
 func main() {
+	var db *sql.DB
+	var err error
 
 	for {
 		fmt.Println("\n## Menu ##")
@@ -48,7 +55,7 @@ func main() {
 		case "1":
 			fmt.Println(" Creando base de datos...")
 
-			// Conectar BD
+			// Conectar a postgres
 			db, err := sql.Open("postgres", "user=postgres host=localhost dbname=postgres sslmode=disable")
 			if err != nil {
 				log.Fatal(err)
@@ -70,15 +77,12 @@ func main() {
 			db.Close()
 			
 			// Conecto a la nueva base creada
-			db, err := sql.Open("postgres", "user=postgres host=localhost dbname=chauvet_diazortiz_invernizzi_orlandau_db1 sslmode=disable")
-			if err != nil {
-				log.Fatal(err)
-			}
-			
+			db, err = sql.Open("postgres", "user=postgres host=localhost dbname=chauvet_diazortiz_invernizzi_orlandau_db1 sslmode=disable")
 			fmt.Println(" Base de datos creada y conexion establecida.")
+
 		case "2":
 			fmt.Println(" Creando tablas...")
-
+			db = conectarABase("chauvet_diazortiz_invernizzi_orlandau_db1")
 			_, err = db.Exec(leerArchivo("../sql/crear_tablas.sql"))
 			if err != nil {
 				log.Fatal(err)
@@ -86,7 +90,7 @@ func main() {
 
 		case "3":
 			fmt.Println(" Agregando Pks y Fks...")
-
+			db = conectarABase("chauvet_diazortiz_invernizzi_orlandau_db1")
 			_, err = db.Exec(leerArchivo("../sql/agregar_pks_fks.sql"))
 			if err != nil {
 				log.Fatal(err)
@@ -94,7 +98,7 @@ func main() {
 
 		case "4":
 			fmt.Println(" Eliminando Pks y Fks...")
-
+			db = conectarABase("chauvet_diazortiz_invernizzi_orlandau_db1")
 			_, err = db.Exec(leerArchivo("../sql/borrar_pks_fks.sql"))
 			if err != nil {
 				log.Fatal(err)
@@ -102,7 +106,7 @@ func main() {
 
 		case "5":
 			fmt.Println(" Cargando datos desde JSON...")
-
+			db = conectarABase("chauvet_diazortiz_invernizzi_orlandau_db1")
 			_, err = db.Exec(leerArchivo("../sql/insertar_datos.sql"))
 			if err != nil {
 				log.Fatal(err)
@@ -110,40 +114,28 @@ func main() {
 
 		case "6":
 			fmt.Println(" Creando stored procedures y triggers...")
+			db = conectarABase("chauvet_diazortiz_invernizzi_orlandau_db1")
 
-			// Apertura de función
-			_, err = db.Exec(leerArchivo("../sql/sp_triggers/apertura_de_funcion.sql"))
-			if err != nil {
-				log.Fatal(err)
+			// Cargar stored procedures y triggers
+			scripts := []string{
+				"apertura_de_funcion.sql",
+				"reserva_de_butaca.sql",
+				"compra_de_butaca.sql",
+				"generar_emails.sql",
+				"probar_sistema.sql",
 			}
 
-			// Reserva de butaca
-			_, err = db.Exec(leerArchivo("../sql/sp_triggers/reserva_de_butaca.sql"))
-			if err != nil {
-				log.Fatal(err)
-			}
-
-			// Compra de butaca
-			_, err = db.Exec(leerArchivo("../sql/sp_triggers/compra_de_butaca.sql"))
-			if err != nil {
-				log.Fatal(err)
-			}
-
-			// Generar emails
-			_, err = db.Exec(leerArchivo("../sql/sp_triggers/generar_emails.sql"))
-			if err != nil {
-				log.Fatal(err)
-			}
-
-			// Probar sistema
-			_, err = db.Exec(leerArchivo("../sql/sp_triggers/probar_sistema.sql"))
-			if err != nil {
-				log.Fatal(err)
+			for _, script := range scripts {
+				path := "../sql/sp_triggers/" + script
+				_, err = db.Exec(leerArchivo(path))
+				if err != nil {
+					log.Fatalf("Error al ejecutar %s: %v", script, err)
+				}
 			}
 
 		case "7":
 			fmt.Println(" Iniciando pruebas...")
-
+			db = conectarABase("chauvet_diazortiz_invernizzi_orlandau_db1")
 			_, err = db.Exec("select probar_sistema()")
 			if err != nil {
 				log.Fatal(err)
