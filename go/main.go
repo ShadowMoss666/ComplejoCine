@@ -34,7 +34,7 @@ func main() {
 	defer db.Close()
 
 	// Borrar BD al ejecutar el programa
-	//_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
+	_, err = db.Exec("drop database if exists chauvet_diazortiz_invernizzi_orlandau_db1")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -145,8 +145,8 @@ func main() {
 			guardarJSONEnBolt("../json/salas_de_cine.json", "salas", "bolt.db")
 			guardarJSONEnBolt("../json/peliculas.json", "peliculas", "bolt.db")
 
-			fmt.Println(" Verificando contenido del bucket 'cliente'... ")
-			listarBucket("bolt.db", "clientes")
+			// fmt.Println(" Verificando contenido del bucket 'cliente'... ")
+			// listarBucket("bolt.db", "clientes")
 
 		case "0":
 			fmt.Println(" Saliendo...")
